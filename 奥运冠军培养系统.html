@@ -1,0 +1,2234 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>奥运冠军培养系统 · 7–9 岁基础期</title>
+<meta name="description" content="给 7 岁孩子、只有放学和周末的训练系统：周计划、每日状态、基础动作库、跑步专项、全年周期、季度体测与 10 年路线图。">
+<style>
+  :root{
+    --bg:#070b16;
+    --bg2:#0b1224;
+    --panel:#0f1830;
+    --panel2:#121d38;
+    --line:rgba(242,193,78,.20);
+    --line2:rgba(255,255,255,.08);
+    --gold:#f2c14e;
+    --gold2:#d9a52c;
+    --gold3:#ffe9a8;
+    --text:#eaf0ff;
+    --muted:#93a4c7;
+    --muted2:#6f80a3;
+    --green:#42e0a0;
+    --yellow:#ffc857;
+    --red:#ff6b7a;
+    --blue:#6ea8ff;
+    --radius:18px;
+    --shadow:0 18px 50px rgba(0,0,0,.35);
+    color-scheme: dark;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",system-ui,-apple-system,"Segoe UI",sans-serif;
+    line-height:1.7;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+  }
+  body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    z-index:-1;
+    background:
+      radial-gradient(900px 520px at 12% -8%, rgba(242,193,78,.14), transparent 62%),
+      radial-gradient(820px 600px at 92% 4%, rgba(74,144,226,.13), transparent 62%),
+      radial-gradient(760px 520px at 50% 112%, rgba(66,224,160,.07), transparent 62%),
+      var(--bg);
+  }
+  ::selection{background:rgba(242,193,78,.28);color:#fff}
+  a{color:var(--gold);text-decoration:none}
+  button{font:inherit}
+  h1,h2,h3,h4,p{margin-top:0}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+
+  /* ---------- scroll + nav ---------- */
+  #scrollProgress{
+    position:fixed;top:0;left:0;height:3px;width:0;
+    background:linear-gradient(90deg,var(--gold2),var(--gold3));
+    z-index:120;box-shadow:0 0 14px rgba(242,193,78,.7);
+  }
+  .nav{
+    position:sticky;top:0;z-index:100;
+    background:rgba(7,11,22,.76);
+    backdrop-filter:blur(18px);
+    -webkit-backdrop-filter:blur(18px);
+    border-bottom:1px solid rgba(255,255,255,.06);
+  }
+  .nav-in{
+    max-width:1180px;margin:0 auto;padding:11px 24px;
+    display:flex;align-items:center;gap:20px;
+  }
+  .brand{
+    display:flex;align-items:center;gap:10px;
+    font-weight:900;letter-spacing:.06em;font-size:13px;
+    color:var(--text);white-space:nowrap;
+  }
+  .brand svg{flex:0 0 auto}
+  .brand small{display:block;font-size:9px;letter-spacing:.18em;color:var(--muted2);font-weight:600;line-height:1.2}
+  .brand b{display:block;line-height:1.2}
+  .nav-links{
+    margin-left:auto;display:flex;gap:2px;
+    overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none;
+  }
+  .nav-links::-webkit-scrollbar{display:none}
+  .nav-links a{
+    padding:8px 11px;border-radius:999px;
+    color:var(--muted);font-size:13px;white-space:nowrap;
+    transition:color .2s,background .2s;
+  }
+  .nav-links a:hover,.nav-links a.active{color:var(--gold);background:rgba(242,193,78,.09)}
+  .nav-cta{
+    flex:0 0 auto;padding:8px 14px;border-radius:999px;
+    border:1px solid var(--line);background:rgba(242,193,78,.07);
+    color:var(--gold);font-size:12px;cursor:pointer;
+  }
+  .nav-cta:hover{background:rgba(242,193,78,.14)}
+
+  /* ---------- hero ---------- */
+  .hero{position:relative;overflow:hidden;padding:58px 0 66px}
+  .hero-grid{
+    position:absolute;inset:0;pointer-events:none;
+    background-image:
+      linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
+    background-size:64px 64px;
+    mask-image:radial-gradient(ellipse at 46% 26%,#000 10%,transparent 72%);
+    -webkit-mask-image:radial-gradient(ellipse at 46% 26%,#000 10%,transparent 72%);
+  }
+  .rings{
+    position:absolute;right:1%;top:110px;width:360px;height:190px;
+    opacity:.2;pointer-events:none;
+    animation:float 9s ease-in-out infinite;
+  }
+  .rings i{position:absolute;width:118px;height:118px;border:2px solid;border-radius:50%}
+  .rings i:nth-child(1){left:0;top:0;border-color:#4a90e2}
+  .rings i:nth-child(2){left:62px;top:0;border-color:#f2c14e}
+  .rings i:nth-child(3){left:124px;top:0;border-color:#9aa6bd}
+  .rings i:nth-child(4){left:31px;top:58px;border-color:#42e0a0}
+  .rings i:nth-child(5){left:93px;top:58px;border-color:#ff6b7a}
+  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+  .hero .wrap{position:relative;z-index:2}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:9px;
+    font-size:11px;letter-spacing:.18em;text-transform:uppercase;
+    color:var(--gold);font-weight:700;
+  }
+  .eyebrow::before{content:"";width:26px;height:1px;background:var(--gold)}
+  h1{
+    font-size:clamp(2.7rem,7.4vw,5.7rem);
+    line-height:1.03;letter-spacing:-.045em;font-weight:900;
+    margin:20px 0 20px;
+  }
+  h1 .grad{
+    background:linear-gradient(100deg,var(--gold3),var(--gold) 42%,#b9861a 95%);
+    -webkit-background-clip:text;background-clip:text;
+    -webkit-text-fill-color:transparent;color:transparent;
+  }
+  .lead{
+    max-width:660px;font-size:clamp(1rem,1.6vw,1.16rem);
+    color:#b8c6e2;margin-bottom:10px;
+  }
+  .lead strong{color:var(--text)}
+  .hero-note{color:var(--muted2);font-size:12px;letter-spacing:.02em}
+  .hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin:28px 0 0}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    border-radius:999px;padding:13px 22px;border:1px solid transparent;
+    font-size:14px;font-weight:700;cursor:pointer;transition:transform .2s,box-shadow .2s,background .2s;
+  }
+  .btn:hover{transform:translateY(-1px)}
+  .btn.gold{
+    background:linear-gradient(135deg,#ffe39a,var(--gold) 55%,var(--gold2));
+    color:#1b1404;box-shadow:0 12px 34px rgba(242,193,78,.22);
+  }
+  .btn.gold:hover{box-shadow:0 16px 40px rgba(242,193,78,.32)}
+  .btn.ghost{border-color:rgba(255,255,255,.14);background:rgba(255,255,255,.03);color:var(--text)}
+  .btn.ghost:hover{background:rgba(255,255,255,.07)}
+  .btn-sm{padding:8px 14px;font-size:12px;border-radius:10px}
+  .stats{
+    display:grid;grid-template-columns:repeat(4,1fr);
+    gap:1px;background:rgba(255,255,255,.09);
+    border:1px solid rgba(255,255,255,.09);
+    border-radius:16px;overflow:hidden;margin-top:42px;
+    box-shadow:var(--shadow);
+  }
+  .stat{background:rgba(15,24,48,.78);padding:18px 20px}
+  .stat b{
+    display:block;font-size:clamp(1.5rem,3vw,2.1rem);
+    line-height:1.2;letter-spacing:-.02em;color:var(--gold);
+    font-variant-numeric:tabular-nums;
+  }
+  .stat span{display:block;font-size:11px;color:var(--muted);letter-spacing:.1em;margin-top:4px}
+
+  /* ---------- sections ---------- */
+  section{padding:74px 0;border-top:1px solid rgba(255,255,255,.055);scroll-margin-top:76px}
+  .sec-head{display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:start;margin-bottom:30px}
+  .sec-no{
+    font-size:11px;letter-spacing:.14em;color:var(--gold);
+    border:1px solid var(--line);border-radius:999px;
+    padding:5px 11px;margin-top:6px;white-space:nowrap;
+    font-variant-numeric:tabular-nums;
+  }
+  h2{font-size:clamp(1.55rem,3.1vw,2.35rem);letter-spacing:-.025em;margin:0 0 6px;line-height:1.25}
+  .sec-sub{color:var(--muted);margin:0;max-width:760px;font-size:14px}
+  .sec-sub strong{color:#cdd9f1;font-weight:600}
+  h3{font-size:17px;margin:0 0 8px;letter-spacing:-.01em}
+  .card{
+    background:linear-gradient(160deg,rgba(21,32,58,.92),rgba(12,19,36,.92));
+    border:1px solid rgba(255,255,255,.075);
+    border-radius:var(--radius);
+    padding:22px;
+  }
+  .muted{color:var(--muted)}
+  .gold{color:var(--gold)}
+
+  /* ---------- overview ---------- */
+  .quote-card{
+    position:relative;overflow:hidden;
+    border:1px solid var(--line);border-radius:var(--radius);
+    background:linear-gradient(120deg,rgba(242,193,78,.10),rgba(15,24,48,.55) 45%,rgba(15,24,48,.2));
+    padding:34px 34px 30px;margin-bottom:18px;
+  }
+  .quote-card::after{
+    content:"";position:absolute;right:-40px;top:-70px;
+    width:260px;height:260px;border:1px solid rgba(242,193,78,.18);
+    border-radius:50%;pointer-events:none;
+  }
+  .quote-card p{font-size:clamp(1.15rem,2.4vw,1.65rem);font-weight:800;letter-spacing:-.02em;margin:0 0 8px;max-width:820px}
+  .quote-card span{font-size:12px;color:var(--gold);letter-spacing:.08em}
+  .quote-mark{
+    position:absolute;right:26px;top:-6px;font-size:120px;line-height:1;
+    color:rgba(242,193,78,.13);font-family:Georgia,serif;pointer-events:none;
+  }
+  .law-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:14px}
+  .law{position:relative;padding:22px}
+  .law-num{
+    font-size:11px;letter-spacing:.14em;color:var(--gold);
+    display:inline-block;border:1px solid var(--line);border-radius:999px;padding:3px 9px;margin-bottom:14px;
+  }
+  .law h3{font-size:16px;margin-bottom:7px}
+  .law p{font-size:13px;color:var(--muted);margin:0}
+  .success-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:14px}
+  .check-list{padding:22px}
+  .check-list h3{margin-bottom:14px}
+  .check-item{display:flex;gap:11px;align-items:flex-start;padding:7px 0;font-size:13px;color:#c9d5ee}
+  .check-item svg{flex:0 0 auto;margin-top:4px}
+  .phase-card{padding:22px;border-color:var(--line)}
+  .phase-card .pill{margin-bottom:12px}
+  .phase-card h3{font-size:20px;margin-bottom:6px}
+  .phase-card p{font-size:13px;color:var(--muted);margin:0 0 14px}
+  .pill{
+    display:inline-flex;align-items:center;gap:6px;
+    font-size:10px;letter-spacing:.12em;text-transform:uppercase;
+    color:var(--gold);background:rgba(242,193,78,.08);
+    border:1px solid rgba(242,193,78,.18);border-radius:999px;padding:4px 10px;
+  }
+  .mini-tags{display:flex;flex-wrap:wrap;gap:7px}
+  .mini-tags span{font-size:11px;color:#c9d5ee;border:1px solid var(--line2);border-radius:999px;padding:4px 9px}
+
+  /* ---------- week ---------- */
+  .week-head{
+    display:flex;align-items:center;gap:16px;flex-wrap:wrap;
+    padding:14px 18px;margin-bottom:14px;
+  }
+  .week-head .label{font-size:12px;color:var(--muted);white-space:nowrap}
+  .week-head .count{font-weight:900;color:var(--gold);font-variant-numeric:tabular-nums;margin-left:6px}
+  .bar{flex:1;min-width:140px;height:8px;background:rgba(255,255,255,.08);border-radius:999px;overflow:hidden}
+  .bar i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--gold2),var(--gold3));transition:width .45s cubic-bezier(.2,.8,.2,1)}
+  .week-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}
+  .day-card{
+    display:flex;flex-direction:column;
+    background:linear-gradient(160deg,rgba(21,32,58,.92),rgba(12,19,36,.92));
+    border:1px solid rgba(255,255,255,.075);border-radius:16px;padding:16px;
+    transition:border-color .25s,box-shadow .25s,transform .25s;
+  }
+  .day-card:hover{transform:translateY(-2px);border-color:rgba(242,193,78,.24)}
+  .day-card.weekend{border-top:2px solid rgba(242,193,78,.45)}
+  .day-card.done{border-color:rgba(66,224,160,.45);box-shadow:inset 0 0 0 1px rgba(66,224,160,.08)}
+  .day-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+  .day-name{font-weight:800;font-size:14px;letter-spacing:.03em}
+  .day-time{
+    font-size:10px;color:var(--gold);background:rgba(242,193,78,.08);
+    border:1px solid rgba(242,193,78,.18);padding:3px 8px;border-radius:999px;white-space:nowrap;
+  }
+  .day-card h3{font-size:15px;margin:12px 0 3px}
+  .day-tag{font-size:11px;color:var(--muted);margin:0 0 10px}
+  .day-card ul{margin:0 0 14px;padding-left:17px;color:#c3d0ea;font-size:12.5px}
+  .day-card li{margin:3px 0}
+  .check{
+    margin-top:auto;display:inline-flex;align-items:center;gap:8px;
+    cursor:pointer;font-size:12px;color:var(--muted);user-select:none;
+    width:max-content;
+  }
+  .check input{position:absolute;opacity:0;width:1px;height:1px}
+  .check .box{
+    width:18px;height:18px;border-radius:6px;
+    border:1.5px solid rgba(255,255,255,.25);
+    display:grid;place-items:center;transition:.2s;flex:0 0 auto;
+  }
+  .check input:checked + .box{background:var(--green);border-color:var(--green)}
+  .check input:checked + .box::after{
+    content:"";width:9px;height:5px;border-left:2px solid #04291a;
+    border-bottom:2px solid #04291a;transform:rotate(-45deg) translateY(-1px);
+  }
+  .check input:focus-visible + .box{outline:2px solid var(--gold);outline-offset:2px}
+  .note-strip{
+    display:flex;gap:12px;align-items:flex-start;
+    margin-top:16px;padding:14px 16px;border-radius:12px;
+    border:1px dashed rgba(242,193,78,.22);
+    background:rgba(242,193,78,.04);
+    font-size:12px;color:var(--muted);
+  }
+  .note-strip b{color:var(--gold)}
+
+  /* ---------- forms / checkin ---------- */
+  .checkin-grid{display:grid;grid-template-columns:1.12fr .88fr;gap:16px;align-items:start}
+  .form-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+  .form-head h3{margin:0}
+  .hint{font-size:11px;color:var(--muted2)}
+  .field-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .field{margin-bottom:14px}
+  .field:last-child{margin-bottom:0}
+  .field label{display:flex;justify-content:space-between;gap:10px;font-size:11px;letter-spacing:.05em;color:var(--muted);margin-bottom:7px}
+  .field label output{color:var(--gold);font-weight:800;font-variant-numeric:tabular-nums}
+  input[type=number],input[type=text],input[type=date],select,textarea{
+    width:100%;background:#0a1226;border:1px solid rgba(255,255,255,.11);
+    color:var(--text);border-radius:10px;padding:10px 12px;
+    font:inherit;font-size:14px;outline:none;transition:border-color .2s,box-shadow .2s;
+  }
+  input[type=date]{min-height:43px}
+  input:focus,select:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(242,193,78,.11)}
+  select{min-height:43px}
+  textarea{resize:vertical;min-height:64px}
+  input[type=range]{
+    width:100%;accent-color:var(--gold);height:24px;margin:0;
+  }
+  .range-scale{display:flex;justify-content:space-between;font-size:10px;color:var(--muted2);margin-top:-2px}
+  .form-actions{display:flex;align-items:center;gap:12px;margin-top:18px;flex-wrap:wrap}
+  .status-card{
+    border:1px solid var(--line2);border-radius:16px;padding:20px;
+    background:rgba(255,255,255,.025);min-height:178px;
+    transition:background .3s,border-color .3s;
+  }
+  .status-card.green{border-color:rgba(66,224,160,.45);background:rgba(66,224,160,.055)}
+  .status-card.yellow{border-color:rgba(255,200,87,.45);background:rgba(255,200,87,.055)}
+  .status-card.red{border-color:rgba(255,107,122,.5);background:rgba(255,107,122,.06)}
+  .status-top{display:flex;align-items:center;gap:10px;font-size:17px;margin-bottom:6px}
+  .status-dot{width:10px;height:10px;border-radius:50%;background:var(--muted);flex:0 0 auto}
+  .green .status-dot{background:var(--green);box-shadow:0 0 14px rgba(66,224,160,.8)}
+  .yellow .status-dot{background:var(--yellow);box-shadow:0 0 14px rgba(255,200,87,.8)}
+  .red .status-dot{background:var(--red);box-shadow:0 0 14px rgba(255,107,122,.85)}
+  .status-card p{font-size:13px;color:#c3d0ea;margin:0}
+  .status-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+  .status-tags span{font-size:10.5px;color:var(--muted);border:1px solid var(--line2);border-radius:999px;padding:3px 8px}
+  .history-card{margin-top:14px;padding:18px}
+  .history-card h3{font-size:14px;margin-bottom:8px}
+  .table-wrap{overflow-x:auto}
+  table{width:100%;border-collapse:collapse;font-size:12.5px}
+  th{
+    text-align:left;font-weight:600;color:var(--muted);
+    padding:9px 8px;border-bottom:1px solid var(--line2);white-space:nowrap;
+  }
+  td{padding:9px 8px;border-bottom:1px solid rgba(255,255,255,.05);white-space:nowrap;color:#cfdaef}
+  tbody tr:last-child td{border-bottom:none}
+  tbody tr:hover{background:rgba(255,255,255,.022)}
+  .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:middle}
+  .dot.green{background:var(--green)}
+  .dot.yellow{background:var(--yellow)}
+  .dot.red{background:var(--red)}
+  .empty{padding:18px 8px;color:var(--muted2);font-size:12px;text-align:center}
+
+  /* ---------- library ---------- */
+  .lib-head{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-bottom:18px}
+  .lib-progress{display:flex;align-items:center;gap:12px;min-width:220px;flex:0 1 320px}
+  .lib-progress .bar{min-width:100px}
+  .lib-count{font-size:12px;color:var(--muted);white-space:nowrap}
+  .lib-count b{color:var(--gold);font-variant-numeric:tabular-nums}
+  .chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+  .chip{
+    border:1px solid var(--line2);background:transparent;color:var(--muted);
+    padding:7px 13px;border-radius:999px;cursor:pointer;font-size:12px;transition:.2s;
+  }
+  .chip:hover{border-color:rgba(242,193,78,.3);color:var(--text)}
+  .chip.active{background:var(--gold);color:#171104;border-color:var(--gold);font-weight:800}
+  .fms-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  .fms-card{
+    position:relative;padding:16px;
+    background:linear-gradient(160deg,rgba(21,32,58,.92),rgba(12,19,36,.92));
+    border:1px solid rgba(255,255,255,.075);border-radius:14px;
+    transition:.25s;
+  }
+  .fms-card:hover{transform:translateY(-2px);border-color:rgba(242,193,78,.25)}
+  .fms-card.learned{border-color:rgba(66,224,160,.45);background:linear-gradient(160deg,rgba(20,48,50,.55),rgba(12,19,36,.92))}
+  .fms-cat{font-size:9.5px;letter-spacing:.14em;color:var(--gold);text-transform:uppercase}
+  .fms-card h4{font-size:14.5px;margin:5px 0 3px}
+  .fms-std{font-size:11.5px;color:var(--muted);margin:0 0 12px;min-height:34px}
+  .fms-card .check{font-size:11px}
+
+  /* ---------- running ---------- */
+  .run-lead{display:grid;grid-template-columns:1.28fr .72fr;gap:14px;margin-bottom:6px}
+  .run-brief{padding:24px;border-color:var(--line)}
+  .run-brief h3{font-size:clamp(1.1rem,2vw,1.35rem);margin:10px 0 8px;line-height:1.4}
+  .run-brief p{font-size:13px;color:var(--muted);margin:0}
+  .run-brief p b{color:#dbe6fa}
+  .run-facts{padding:20px}
+  .run-fact{display:flex;justify-content:space-between;gap:14px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.055);font-size:12px;color:var(--muted)}
+  .run-fact:last-child{border-bottom:none}
+  .run-fact b{color:var(--gold);font-weight:800;text-align:right;white-space:nowrap}
+  .run-sub{display:flex;align-items:center;gap:10px;font-size:15px;margin:28px 0 12px;color:#dbe6fa;letter-spacing:.01em}
+  #postureGuide{scroll-margin-top:76px}
+  .run-sub::before{content:"";width:20px;height:2px;background:var(--gold);flex:0 0 auto}
+  .zone-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .zone{padding:18px;border-top:3px solid var(--muted)}
+  .zone.white{border-top-color:#dbe6ff}
+  .zone.yellow{border-top-color:var(--yellow)}
+  .zone.red{border-top-color:var(--red)}
+  .zone-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+  .zone-head h4{font-size:14px;margin:0}
+  .zone-pct{font-size:10px;color:var(--muted);border:1px solid var(--line2);border-radius:999px;padding:2px 7px;white-space:nowrap}
+  .zone p{font-size:12px;color:var(--muted);margin:0 0 7px}
+  .zone .zone-use{font-size:11.5px;color:#c9d5ee;margin:0}
+  .zone .zone-use b{color:var(--gold)}
+  .cue-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+  .cue{padding:16px}
+  .cue .cue-n{font-size:9.5px;color:var(--gold);letter-spacing:.14em}
+  .cue h4{font-size:14px;margin:5px 0 5px}
+  .cue .cue-say{font-size:11.5px;color:#d8e2f6;margin:0 0 6px;min-height:36px}
+  .cue .cue-err{font-size:10.5px;color:var(--muted);margin:0}
+  .posture-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:12px}
+  .posture-figure{padding:18px}
+  .posture-figure-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:2px}
+  .posture-figure-head h4{font-size:14px;margin:0}
+  .posture-figure-head span{font-size:9.5px;color:var(--muted2);letter-spacing:.08em}
+  .posture-figure svg{width:100%;height:auto;display:block;margin-top:4px}
+  .posture-figure svg .runner{stroke:#eaf0ff;fill:none;stroke-linecap:round;stroke-linejoin:round}
+  .posture-figure svg .accent{stroke:var(--gold);fill:none;stroke-linecap:round;stroke-linejoin:round}
+  .posture-figure svg .ground{stroke:rgba(255,255,255,.16)}
+  .posture-figure svg .plumb{stroke:rgba(242,193,78,.35);stroke-dasharray:4 5}
+  .posture-figure svg .leader{stroke:rgba(255,255,255,.22)}
+  .posture-figure svg text{font-size:10px;fill:var(--muted);font-family:inherit}
+  .posture-figure svg .label-gold{fill:var(--gold)}
+  .posture-list{padding:18px}
+  .posture-list h4{font-size:14px;margin:0 0 5px}
+  .posture-item{display:grid;grid-template-columns:22px 1fr;gap:9px;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.05)}
+  .posture-item:last-child{border-bottom:none}
+  .posture-item .p-num{width:19px;height:19px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;color:var(--gold);font-size:9.5px;margin-top:2px}
+  .posture-item b{display:block;font-size:12px;color:#dbe6fa;margin-bottom:1px}
+  .posture-item p{font-size:10.5px;color:var(--muted);margin:0;line-height:1.55}
+  .mode-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .mode{padding:15px}
+  .mode .mode-tag{font-size:9px;letter-spacing:.13em;color:var(--gold)}
+  .mode h4{font-size:13px;margin:4px 0 4px}
+  .mode p{font-size:11px;color:var(--muted);margin:0}
+  .error-table td:nth-child(2){color:var(--muted)}
+  .error-table td:nth-child(3){color:#c9d5ee}
+  .steps{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+  .step{padding:13px 12px;border:1px solid rgba(255,255,255,.075);border-radius:12px;background:linear-gradient(160deg,rgba(21,32,58,.9),rgba(12,19,36,.9))}
+  .step .s-num{font-size:9.5px;letter-spacing:.12em;color:var(--gold)}
+  .step h4{font-size:12px;margin:5px 0 3px}
+  .step p{font-size:10px;color:var(--muted);margin:0;line-height:1.5}
+  .posture-check{padding:18px}
+  .posture-check-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:9px;flex-wrap:wrap}
+  .posture-check-head h4{font-size:14px;margin:0}
+  .posture-check-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px 14px}
+  .posture-check-grid .check{width:100%;align-items:flex-start;padding:5px 0;margin-top:0;font-size:11px;line-height:1.5;color:#c9d5ee}
+  .posture-check-grid .check .box{width:16px;height:16px;border-radius:5px;margin-top:2px}
+  .posture-check-grid .check input:checked + .box::after{width:8px;height:4px}
+  .posture-score{margin-top:9px;padding:9px 12px;border-radius:10px;border:1px dashed var(--line2);font-size:11.5px;color:var(--muted)}
+  .posture-score b{color:var(--gold)}
+  .posture-score.good{border-color:rgba(66,224,160,.4);background:rgba(66,224,160,.05)}
+  .posture-score.warn{border-color:rgba(255,200,87,.4);background:rgba(255,200,87,.05)}
+  .posture-score.bad{border-color:rgba(255,107,122,.4);background:rgba(255,107,122,.05)}
+  .session-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .session-card{padding:18px}
+  .session-head{display:flex;align-items:center;gap:11px;margin-bottom:12px}
+  .session-letter{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#ffe39a,var(--gold));color:#171104;font-weight:900;font-size:14px;flex:0 0 auto}
+  .session-head h4{font-size:14px;margin:0}
+  .session-meta{font-size:10.5px;color:var(--muted);display:block;margin-top:2px}
+  .timeline{display:grid;gap:6px}
+  .timeline div{display:flex;gap:8px;font-size:11.5px;color:#c9d5ee;border-bottom:1px dashed rgba(255,255,255,.055);padding-bottom:5px}
+  .timeline div:last-child{border-bottom:none;padding-bottom:0}
+  .timeline b{color:var(--gold);min-width:38px;font-variant-numeric:tabular-nums}
+  .session-total{margin-top:10px;font-size:10.5px;color:var(--muted)}
+  .run-drill-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+  .run-drill{padding:14px}
+  .run-drill .drill-n{font-size:9.5px;letter-spacing:.12em;color:var(--gold)}
+  .run-drill h4{font-size:13px;margin:4px 0 3px}
+  .run-drill p{font-size:11px;color:var(--muted);margin:0}
+  .run-drill .cue-line{font-size:10.5px;color:#c9d5ee;margin-top:5px}
+  .run-table td:first-child{color:var(--gold);font-weight:700}
+  .safety-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:12px}
+  .safety-card{padding:18px}
+  .safety-card h4{font-size:14px;margin:0 0 8px}
+  .safety-list{display:grid;gap:7px}
+  .safety-list div{display:flex;gap:8px;font-size:11.5px;color:#c9d5ee;line-height:1.6}
+  .safety-list span:first-child{color:var(--gold);flex:0 0 auto}
+  .safety-card.mistakes .safety-list span:first-child{color:var(--red)}
+
+  /* ---------- cycle ---------- */
+  .cycle-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+  .cycle-card{
+    position:relative;padding:20px;
+    background:linear-gradient(160deg,rgba(21,32,58,.9),rgba(12,19,36,.9));
+    border:1px solid rgba(255,255,255,.075);border-radius:16px;
+  }
+  .cycle-card.now{border-color:rgba(242,193,78,.5);box-shadow:0 0 0 1px rgba(242,193,78,.12),0 18px 40px rgba(0,0,0,.25)}
+  .cycle-card.now::after{
+    content:"当前";position:absolute;right:14px;top:14px;
+    font-size:9px;letter-spacing:.13em;color:#171104;background:var(--gold);
+    border-radius:999px;padding:3px 8px;font-weight:800;
+  }
+  .cycle-months{font-size:11px;letter-spacing:.12em;color:var(--gold);margin-bottom:7px}
+  .cycle-card h4{font-size:16px;margin:0 0 6px}
+  .cycle-card p{font-size:12.5px;color:var(--muted);margin:0 0 10px;min-height:38px}
+  .cycle-load{font-size:11px;color:#c9d5ee;border-top:1px solid var(--line2);padding-top:9px}
+
+  /* ---------- tests ---------- */
+  .test-form{padding:20px;margin-bottom:16px}
+  .test-form .form-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+  .test-form .field{margin:0}
+  .test-form .form-actions{margin-top:14px}
+  .delta{font-size:10px;margin-left:5px;padding:1px 5px;border-radius:5px;font-weight:700}
+  .delta.up{color:var(--green);background:rgba(66,224,160,.1)}
+  .delta.down{color:var(--red);background:rgba(255,107,122,.1)}
+  .icon-btn{
+    background:transparent;border:1px solid var(--line2);color:var(--muted);
+    width:26px;height:26px;border-radius:7px;cursor:pointer;line-height:1;
+  }
+  .icon-btn:hover{color:var(--red);border-color:rgba(255,107,122,.4)}
+
+  /* ---------- roadmap ---------- */
+  .road{display:grid;grid-template-columns:repeat(5,1fr);gap:11px;position:relative}
+  .road::before{
+    content:"";position:absolute;left:0;right:0;top:0;height:2px;
+    background:linear-gradient(90deg,rgba(242,193,78,.65),rgba(242,193,78,.12));
+  }
+  .road-card{
+    position:relative;padding:18px 16px 16px;
+    background:linear-gradient(160deg,rgba(21,32,58,.92),rgba(12,19,36,.92));
+    border:1px solid rgba(255,255,255,.075);border-radius:14px;
+  }
+  .road-card::before{
+    content:"";position:absolute;top:-5px;left:16px;
+    width:8px;height:8px;border-radius:50%;background:var(--gold);
+    box-shadow:0 0 0 4px rgba(242,193,78,.12);
+  }
+  .road-age{font-size:10px;letter-spacing:.12em;color:var(--gold);margin-bottom:5px}
+  .road-card h4{font-size:15px;margin:0 0 8px}
+  .road-row{font-size:11.5px;color:var(--muted);display:flex;justify-content:space-between;gap:8px;padding:4px 0;border-bottom:1px solid rgba(255,255,255,.045)}
+  .road-row:last-child{border-bottom:none}
+  .road-row b{color:#d6e1f5;font-weight:600;text-align:right}
+  .road-note{margin-top:14px;font-size:12px;color:var(--muted)}
+
+  /* ---------- sports ---------- */
+  .criteria{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}
+  .criterion{display:flex;gap:12px;align-items:flex-start;padding:16px}
+  .criterion b{display:block;font-size:14px;margin-bottom:2px}
+  .criterion p{font-size:12px;color:var(--muted);margin:0}
+  .criterion .idx{
+    flex:0 0 auto;width:28px;height:28px;border-radius:50%;
+    display:grid;place-items:center;background:rgba(242,193,78,.1);
+    border:1px solid var(--line);color:var(--gold);font-size:12px;font-weight:800;
+  }
+  .sport-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .sport-card{padding:18px}
+  .sport-card h4{font-size:14px;margin:0 0 9px;color:#e6edfb}
+  .sport-tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:9px}
+  .sport-tags span{font-size:11px;color:#cfdaef;border:1px solid var(--line2);border-radius:999px;padding:3px 9px}
+  .sport-card p{font-size:11.5px;color:var(--muted);margin:0}
+  .path{
+    margin-top:16px;padding:18px;border-radius:14px;
+    border:1px solid var(--line);background:rgba(242,193,78,.045);
+  }
+  .path h4{font-size:13px;margin:0 0 9px;color:var(--gold);letter-spacing:.04em}
+  .path-line{display:flex;flex-wrap:wrap;align-items:center;gap:7px;font-size:12px;color:#cfdaef}
+  .path-line i{color:var(--gold);font-style:normal}
+  .path-line em{
+    font-style:normal;border:1px solid var(--line2);border-radius:8px;
+    padding:4px 9px;background:rgba(255,255,255,.025);
+  }
+
+  /* ---------- risks ---------- */
+  .risk-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:16px;align-items:start}
+  .flag-card{padding:20px}
+  .flag{padding:10px 0;border-bottom:1px solid rgba(255,255,255,.055)}
+  .flag:last-child{border-bottom:none}
+  .flag label{display:flex;gap:11px;align-items:flex-start;cursor:pointer;font-size:12.5px;color:#cfdaef}
+  .flag input{position:absolute;opacity:0;width:1px;height:1px}
+  .flag .box{
+    width:17px;height:17px;border-radius:5px;border:1.5px solid rgba(255,255,255,.25);
+    flex:0 0 auto;margin-top:3px;display:grid;place-items:center;transition:.2s;
+  }
+  .flag input:checked + .box{background:var(--red);border-color:var(--red)}
+  .flag input:checked + .box::after{content:"!";color:#2a0508;font-size:11px;font-weight:900;line-height:1}
+  .flag input:focus-visible + .box{outline:2px solid var(--gold);outline-offset:2px}
+  .risk-alert{
+    display:none;margin-top:14px;padding:13px 14px;border-radius:11px;
+    border:1px solid rgba(255,107,122,.4);background:rgba(255,107,122,.08);
+    color:#ffc0c6;font-size:12px;
+  }
+  .risk-alert.show{display:block}
+  .risk-alert b{display:block;color:#ff9aa4;margin-bottom:3px}
+  .risk-list{display:grid;gap:10px}
+  .risk-item{padding:16px 18px;display:grid;grid-template-columns:auto 1fr;gap:13px;align-items:start}
+  .risk-item .num{
+    font-size:11px;color:var(--red);border:1px solid rgba(255,107,122,.3);
+    border-radius:999px;padding:2px 7px;margin-top:3px;font-variant-numeric:tabular-nums;
+  }
+  .risk-item h4{font-size:13.5px;margin:0 0 3px}
+  .risk-item p{font-size:11.5px;color:var(--muted);margin:0}
+
+  /* ---------- footer ---------- */
+  footer{border-top:1px solid rgba(255,255,255,.06);padding:38px 0 46px}
+  .foot-top{display:flex;justify-content:space-between;gap:22px;flex-wrap:wrap;align-items:flex-start}
+  .foot-brand{font-weight:900;letter-spacing:.05em;font-size:13px}
+  .foot-brand span{color:var(--gold)}
+  .foot-note{font-size:11.5px;color:var(--muted2);max-width:560px;margin-top:6px}
+  .foot-actions{display:flex;gap:8px;flex-wrap:wrap}
+  .disclaimer{
+    margin-top:24px;padding-top:16px;border-top:1px solid rgba(255,255,255,.05);
+    font-size:10.5px;color:var(--muted2);line-height:1.8;
+  }
+  #toast{
+    position:fixed;left:50%;bottom:26px;transform:translate(-50%,18px);
+    background:#16213d;color:var(--text);border:1px solid var(--line);
+    padding:10px 18px;border-radius:999px;font-size:12.5px;
+    opacity:0;pointer-events:none;transition:.25s;z-index:150;
+    box-shadow:0 12px 34px rgba(0,0,0,.45);
+  }
+  #toast.show{opacity:1;transform:translate(-50%,0)}
+
+  @media (max-width:1080px){
+    .rings{opacity:.12;right:-80px}
+    .week-grid{grid-template-columns:repeat(2,1fr)}
+    .fms-grid{grid-template-columns:repeat(3,1fr)}
+    .road{grid-template-columns:repeat(3,1fr)}
+    .road::before{display:none}
+    .road-card::before{display:none}
+    .test-form .form-grid{grid-template-columns:repeat(3,1fr)}
+    .cue-grid{grid-template-columns:repeat(3,1fr)}
+    .run-drill-grid{grid-template-columns:repeat(2,1fr)}
+    .steps{grid-template-columns:repeat(3,1fr)}
+  }
+  @media (max-width:880px){
+    .nav-cta{display:none}
+    .rings{display:none}
+    .law-grid,.criteria,.sport-grid{grid-template-columns:1fr 1fr}
+    .success-grid,.checkin-grid,.risk-grid,.run-lead,.safety-grid,.posture-grid{grid-template-columns:1fr}
+    .zone-grid,.session-grid{grid-template-columns:1fr}
+    .cue-grid{grid-template-columns:1fr 1fr}
+    .cycle-grid{grid-template-columns:1fr 1fr}
+    .quote-mark{display:none}
+  }
+  @media (max-width:680px){
+    .wrap{padding:0 16px}
+    .nav-in{padding:10px 16px;gap:12px}
+    .brand small{display:none}
+    section{padding:56px 0}
+    .sec-head{grid-template-columns:1fr;gap:10px}
+    .sec-no{width:max-content}
+    .stats{grid-template-columns:1fr 1fr}
+    .week-grid,.fms-grid,.cycle-grid,.sport-grid,.law-grid,.criteria,.road,.cue-grid,.run-drill-grid,.mode-grid,.steps,.posture-check-grid{grid-template-columns:1fr}
+    .test-form .form-grid{grid-template-columns:repeat(2,1fr)}
+    .field-row{grid-template-columns:1fr}
+    h1{font-size:clamp(2.4rem,12vw,3.4rem)}
+    .quote-card{padding:24px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation:none!important;transition:none!important}
+  }
+
+  @media print{
+    @page{size:A4;margin:14mm}
+    body{background:#fff!important;color:#111!important}
+    body::before,#scrollProgress,.nav,.rings,.hero-grid,.btn,#toast,.form-actions,.chips,.check,.icon-btn,.week-head .btn{display:none!important}
+    section{padding:18px 0;border-top:1px solid #ddd;page-break-inside:avoid}
+    .hero{padding:12px 0 18px}
+    h1 .grad{color:#8a6510!important;-webkit-text-fill-color:#8a6510!important}
+    .lead,.sec-sub,.day-tag,.muted,.cycle-card p,.sport-card p,.fms-std,.foot-note,.disclaimer,.zone p,.cue .cue-err,.run-drill p,.timeline div,.run-fact,.session-total,.safety-list div,.posture-item p,.mode p,.step p,.posture-score{color:#444!important}
+    .card,.day-card,.stat,.law,.quote-card,.fms-card,.cycle-card,.road-card,.sport-card,.flag-card,.criterion,.path,.status-card,.zone,.cue,.session-card,.run-drill,.safety-card,.posture-figure,.posture-list,.mode,.step,.posture-check{
+      background:#fff!important;border:1px solid #ccc!important;box-shadow:none!important;color:#111!important;
+    }
+    .stat b,.gold,.sec-no,.eyebrow,.pill,.path h4,.run-sub,.posture-item .p-num,.step .s-num{color:#8a6510!important}
+    .posture-figure svg .runner{stroke:#222!important}
+    .posture-figure svg .accent{stroke:#8a6510!important}
+    .posture-figure svg .ground{stroke:#bbb!important}
+    .posture-figure svg .plumb{stroke:#ccc!important}
+    .posture-figure svg .leader{stroke:#bbb!important}
+    .posture-figure svg text{fill:#333!important}
+    .posture-figure svg .label-gold{fill:#8a6510!important}
+    .run-sub::before{background:#8a6510}
+    .session-letter{background:#f2c14e!important;color:#111!important;border:1px solid #8a6510!important}
+    table{font-size:8.5pt}
+    .week-grid{grid-template-columns:repeat(4,1fr)}
+    .fms-grid{grid-template-columns:repeat(4,1fr)}
+    .road{grid-template-columns:repeat(5,1fr)}
+    .road::before{display:block;background:#ccc}
+    a{color:#111!important}
+  }
+</style>
+</head>
+<body>
+<div id="scrollProgress" aria-hidden="true"></div>
+
+<nav class="nav" aria-label="页面导航">
+  <div class="nav-in">
+    <a class="brand" href="#top" aria-label="回到顶部">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <circle cx="12" cy="12" r="9.2" stroke="#f2c14e" stroke-width="1.4"/>
+        <path d="M12 6.3l1.7 3.7 4 .5-2.9 2.7.8 3.9-3.6-2-3.6 2 .8-3.9L6.3 10.5l4-.5L12 6.3z" fill="#f2c14e"/>
+      </svg>
+      <span><b>CHAMPION OS</b><small>7–9 岁 · 基础期</small></span>
+    </a>
+    <div class="nav-links" id="navLinks">
+      <a href="#overview">总览</a>
+      <a href="#week">周计划</a>
+      <a href="#checkin">打卡</a>
+      <a href="#library">动作库</a>
+      <a href="#running">跑步</a>
+      <a href="#cycle">全年</a>
+      <a href="#tests">体测</a>
+      <a href="#roadmap">路线图</a>
+      <a href="#sports">选项目</a>
+      <a href="#risks">风险</a>
+    </div>
+    <button class="nav-cta" id="printBtn" type="button">打印</button>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="hero-grid" aria-hidden="true"></div>
+  <div class="rings" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="wrap">
+    <div class="eyebrow">Long-Term Athlete Development · 7–9 岁</div>
+    <h1>奥运冠军<br><span class="grad">培养系统</span></h1>
+    <p class="lead">给一个 7 岁孩子、只有<strong>放学和周末</strong>的训练系统。目标不是 7 岁拿冠军，是 <strong>12 岁还在练、没伤、还热爱</strong>。</p>
+    <p class="hero-note">奥运冠军是 12–16 年系统训练后筛选出来的结果。这套系统负责把可能性保留到那一天。</p>
+    <div class="hero-actions">
+      <a class="btn gold" href="#week">开始本周训练</a>
+      <button class="btn ghost" type="button" id="heroPrint">打印手册</button>
+    </div>
+    <div class="stats" aria-label="系统关键数字">
+      <div class="stat"><b>5–7 h</b><span>每周结构化训练</span></div>
+      <div class="stat"><b>3–4 项</b><span>同时接触的运动</span></div>
+      <div class="stat"><b>1 天</b><span>每周完全休息</span></div>
+      <div class="stat"><b>9–11 h</b><span>每天睡眠</span></div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- 01 总览 -->
+  <section id="overview">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-no">01 / OVERVIEW</span>
+        <div>
+          <h2>系统总览</h2>
+          <p class="sec-sub">7 岁不设计冠军，设计一个让冠军长出来的系统。第一目标：<strong>12 岁还在练、没伤、还热爱</strong>。活到 12 岁，才有资格谈 15 岁、18 岁、22 岁。</p>
+        </div>
+      </div>
+
+      <div class="quote-card">
+        <div class="quote-mark" aria-hidden="true">“</div>
+        <p>冠军不是现在练得最狠的人，是十年后还在场上的人。</p>
+        <span>— 本系统第一原则</span>
+      </div>
+
+      <div class="law-grid">
+        <article class="card law">
+          <span class="law-num">铁律 01</span>
+          <h3>不早专化</h3>
+          <p>7–9 岁同时玩 3–4 项运动，禁止全年只练一项。体操、跳水、花滑可稍早，但单次时长和总量仍要严控。</p>
+        </article>
+        <article class="card law">
+          <span class="law-num">铁律 02</span>
+          <h3>不碰生长板</h3>
+          <p>不做最大重量、不做长时间耐力跑、不做成人式反复冲刺。7 岁的骨骼还在长，伤一次可能停训半年。</p>
+        </article>
+        <article class="card law">
+          <span class="law-num">铁律 03</span>
+          <h3>不耗尽热爱</h3>
+          <p>每次训练以游戏开始、以游戏结束；孩子有选择权；比赛不排名、不比较、不赛后复盘到哭。</p>
+        </article>
+      </div>
+
+      <div class="success-grid">
+        <div class="card check-list">
+          <h3>这套系统怎么算成功</h3>
+          <div class="check-item">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 6L9 17l-5-5" stroke="#42e0a0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span><b>12 岁还在练</b>，没有因为厌倦或伤病退出。</span>
+          </div>
+          <div class="check-item">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 6L9 17l-5-5" stroke="#42e0a0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span><b>没有慢性疼痛</b>，膝下、跟腱、腰都没有反复报警。</span>
+          </div>
+          <div class="check-item">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 6L9 17l-5-5" stroke="#42e0a0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span><b>每年体测有进步</b>，不是每个月，是每季度、每一年。</span>
+          </div>
+          <div class="check-item">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 6L9 17l-5-5" stroke="#42e0a0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span><b>主动想去训练</b>，而不是被家长押着去。</span>
+          </div>
+        </div>
+        <div class="card phase-card">
+          <span class="pill">当前阶段</span>
+          <h3>7–9 岁 · 基础期</h3>
+          <p>任务不是出成绩，是把动作库、心肺底子、抗伤能力和兴趣同时建起来。</p>
+          <div class="mini-tags">
+            <span>动作库</span><span>游泳</span><span>跑步技术</span><span>滚翻</span><span>接球</span><span>每周 5–7h</span><span>1 天全休</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 周计划 -->
+  <section id="week">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-no">02 / WEEKLY</span>
+        <div>
+          <h2>本周训练</h2>
+          <p class="sec-sub">每周 5–7 小时，跑步专项 2 次，至少 <strong>1 天完全休息</strong>。勾选即保存；系统按自然周自动翻页，也可以手动重置本周。</p>
+        </div>
+      </div>
+
+      <div class="card week-head">
+        <div class="label">本周完成<span class="count" id="weekCount">0 / 7</span></div>
+        <div class="bar" aria-hidden="true"><i id="weekBar"></i></div>
+        <button class="btn ghost btn-sm" id="resetWeek" type="button">重置本周</button>
+      </div>
+
+      <div class="week-grid" id="weekGrid"></div>
+
+      <div class="note-strip">
+        <span aria-hidden="true">▸</span>
+        <div><b>强度自测：</b>能边跑边说话。睡前 2 小时不剧烈运动；每 4 周安排一个减量周，训练量降 20–30%。周三和周日至少半天完全休息。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 打卡 -->
+  <section id="checkin">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-no">03 / CHECK-IN</span>
+        <div>
+          <h2>今日状态</h2>
+          <p class="sec-sub">每天 30 秒。记录睡眠、疲劳、疼痛和训练意愿，系统会给出<strong>红黄绿灯</strong>。黄灯减量 50%，红灯停训。</p>
+        </div>
+      </div>
+
+      <div class="checkin-grid">
+        <form class="card form-card" id="dailyForm" novalidate>
+          <div class="form-head">
+            <h3>快速打卡</h3>
+            <span class="hint">数据只存在本机</span>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="ckDate">日期</label>
+              <input type="date" id="ckDate" required>
+            </div>
+            <div class="field">
+              <label for="ckSleep">睡眠（小时）</label>
+              <input type="number" id="ckSleep" min="0" max="16" step="0.5" value="10" inputmode="decimal">
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="ckFatigue">疲劳感 <output id="fatigueVal">2</output> / 5</label>
+            <input type="range" id="ckFatigue" min="1" max="5" step="1" value="2">
+            <div class="range-scale"><span>1 很轻松</span><span>5 极累</span></div>
+          </div>
+
+          <div class="field">
+            <label for="ckPain">疼痛</label>
+            <select id="ckPain">
+              <option value="none">无</option>
+              <option value="after">只有训练后痛</option>
+              <option value="walk">走路也痛</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="ckWilling">训练意愿 <output id="willingVal">4</output> / 5</label>
+            <input type="range" id="ckWilling" min="1" max="5" step="1" value="4">
+            <div class="range-scale"><span>1 抗拒</span><span>5 很想去</span></div>
+          </div>
+
+          <div class="field">
+            <label for="ckNote">备注（可选）</label>
+            <textarea id="ckNote" rows="2" maxlength="200" placeholder="今天最开心 / 最累的一件事"></textarea>
+          </div>
+
+          <div class="form-actions">
+            <button class="btn gold btn-sm" type="submit">保存今日状态</button>
+            <span class="hint">同一天重复保存会覆盖</span>
+          </div>
+        </form>
+
+        <div>
+          <div class="status-card" id="todayStatus" aria-live="polite">
+            <div class="status-top"><span class="status-dot"></span><strong>等待打卡</strong></div>
+            <p>保存后生成今日红黄绿灯和训练建议。</p>
+          </div>
+          <div class="card history-card">
+            <h3>最近 7 次</h3>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>日期</th><th>睡眠</th><th>疲劳</th><th>疼痛</th><th>意愿</th><th>状态</th></tr></thead>
+                <tbody id="dailyHistory"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 动作库 -->
+  <section id="library">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-no">04 / LIBRARY</span>
+        <div>
+          <h2>基础动作库</h2>
+          <p class="sec-sub">7 岁练的动作要能迁移到任何项目。先广后深，别急着练“专项动作”。勾选表示孩子已经能独立完成标准。</p>
+        </div>
+      </div>
+
+      <div class="lib-head">
+        <div class="lib-progress">
+          <div class="bar" aria-hidden="true"><i id="fmsBar"></i></div>
+          <div class="lib-count">已掌握 <b id="fmsCount">0 / 24</b></div>
+        </div>
+        <div class="chips" id="fmsFilters">
+          <button class="chip active" type="button" data-filter="全部">全部</button>
+          <button class="chip" type="button" data-filter="移动">移动</button>
+          <button class="chip" type="button" data-filter="物体控制">物体控制</button>
+          <button class="chip" type="button" data-filter="身体控制">身体控制</button>
+          <button class="chip" type="button" data-filter="水中">水中</button>
+          <button class="chip" type="button" data-filter="游戏">游戏</button>
+        </div>
+      </div>
+
+      <div class="fms-grid" id="fmsGrid"></div>
+    </div>
+  </section>
+
+  <!-- 05 跑步 -->
+  <section id="running">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-no">05 / RUNNING</span>
+        <div>
+          <h2>跑步专项 · 7–9 岁</h2>
+          <p class="sec-sub">7 岁不练配速，练<strong>动作经济性 + 有氧底子</strong>。每周只安排 2 次跑步课，跑动总量 60–90 分钟；其余交给球类、游泳和游戏。<a href="#postureGuide">直接看跑姿指引 →</a></p>
+        </div>
+      </div>
+
+      <div class="run-lead">
+        <div class="card run-brief">
+          <span class="pill">教练判断</span>
+          <h3>跑步是所有项目的底座，但 7 岁最不该“每天跑 3 公里”</h3>
+          <p>这个阶段只练三件事：<b>姿势</b>（轻、快、稳）、<b>频率</b>（短距离、多次、充分恢复）、<b>有氧</b>（游戏化跑走）。不练配速、不跑乳酸间歇、不穿碳板竞速鞋。</p>
+        </div>
+        <div class="card run-facts">
+          <div class="run-fact"><span>每周跑步课</span><b>2 次（最多 3 次）</b></div>
+          <div class="run-fact"><span>单次快跑总量</span><b>≤ 80–100 米</b></div>
+          <div class="run-fact"><span>高强度间隔</span><b>48 小时</b></div>
+          <div class="run-fact"><span>连续轻松跑</span><b>≤ 10–15 分钟</b></div>
+          <div class="run-fact"><span>红色最大速度</span><b>≤ 5% 跑量</b></div>
+        </div>
+      </div>
+
+      <div class="road-note">没有配速表，不是不专业：7 岁的“专业”是动作质量、强度分配和恢复，而不是成人跑量。等到 10–12 岁，再引入配速和分段。</div>
+
+      <h3 class="run-sub">三色强度：先学会“慢”，再学会“快”</h3>
+      <div class="zone-grid">
+        <article class="card zone white">
+          <div class="zone-head"><h4>白色 · 轻松有氧</h4><span class="zone-pct">60–70%</span></div>
+          <p>能边跑边说话，甚至能唱歌。追逐、跑走、热身和放松都算。</p>
+          <p class="zone-use"><b>怎么用：</b>游戏化，不掐表；用“能不能聊天”控制强度。</p>
+        </article>
+        <article class="card zone yellow">
+          <div class="zone-head"><h4>黄色 · 技术 + 速度</h4><span class="zone-pct">25–35%</span></div>
+          <p>10–30 米加速、跑姿 drill。每组之间走回 60–90 秒，完全恢复。</p>
+          <p class="zone-use"><b>怎么用：</b>一次只盯一个技术口令，跑得“快而顺”，不是“快而乱”。</p>
+        </article>
+        <article class="card zone red">
+          <div class="zone-head"><h4>红色 · 最大速度</h4><span class="zone-pct">&lt; 5%</span></div>
+          <p>3–5 秒全力跑，4–6 次，每周最多 1 次。只在新鲜状态下跑。</p>
+          <p class="zone-use"><b>怎么用：</b>不在疲劳里冲刺；动作一变丑就停，改天再来。</p>
+        </article>
+      </div>
+
+      <h3 class="run-sub" id="postureGuide">专业跑姿指引：侧面看 8 点</h3>
+      <div class="posture-grid">
+        <div class="card posture-figure">
+          <div class="posture-figure-head"><h4>侧面跑姿 · 途中跑支撑期</h4><span>侧视 / 前进方向 →</span></div>
+          <svg viewBox="0 0 440 340" role="img" aria-labelledby="postureTitle postureDesc">
+            <title id="postureTitle">侧面跑姿示意</title>
+            <desc id="postureDesc">头、肩、肘、躯干、髋、膝、落点的跑姿要点。</desc>
+            <line class="ground" x1="20" y1="300" x2="420" y2="300"/>
+            <line class="plumb" x1="205" y1="38" x2="205" y2="300"/>
+            <circle class="accent" cx="215" cy="68" r="14" stroke-width="3"/>
+            <path class="runner" d="M212 85 L194 160" stroke-width="7"/>
+            <path class="runner" d="M208 96 L245 118 L228 150" stroke-width="5"/>
+            <path class="runner" d="M208 96 L172 122 L190 150" stroke-width="5"/>
+            <path class="runner" d="M194 160 L192 212 L198 288 L226 297" stroke-width="7"/>
+            <path class="runner" d="M194 160 L240 190 L228 232 L252 238" stroke-width="7"/>
+
+            <line class="leader" x1="238" y1="48" x2="228" y2="62"/>
+            <line class="leader" x1="250" y1="95" x2="216" y2="98"/>
+            <line class="leader" x1="256" y1="123" x2="246" y2="119"/>
+            <line class="leader" x1="122" y1="110" x2="196" y2="125"/>
+            <line class="leader" x1="76" y1="166" x2="190" y2="162"/>
+            <line class="leader" x1="256" y1="191" x2="242" y2="190"/>
+            <line class="leader" x1="238" y1="278" x2="218" y2="294"/>
+            <line class="leader" x1="112" y1="283" x2="198" y2="291"/>
+
+            <text x="240" y="45">头 · 视线前方</text>
+            <text x="252" y="98">肩 · 放松</text>
+            <text x="258" y="126">肘约 90°</text>
+            <text x="18" y="112">躯干 · 脚踝起前倾</text>
+            <text x="18" y="168">髋 · 打开</text>
+            <text x="258" y="194">膝 · 向前不内扣</text>
+            <text x="240" y="282">落点 · 身体正下方</text>
+            <text x="38" y="286">脚 · 轻 / 快 / 安静</text>
+            <text class="label-gold" x="330" y="326">前进方向 →</text>
+          </svg>
+        </div>
+
+        <div class="card posture-list">
+          <h4>8 点身体清单</h4>
+          <div class="posture-item"><span class="p-num">01</span><div><b>头与视线</b><p>头正直，视线前方 5–10 米；不仰头、不看脚。</p></div></div>
+          <div class="posture-item"><span class="p-num">02</span><div><b>肩</b><p>放松下沉，不耸肩；肩膀不随摆臂转动。</p></div></div>
+          <div class="posture-item"><span class="p-num">03</span><div><b>肘</b><p>约 90°，前后摆；手不过身体中线，不超过下巴。</p></div></div>
+          <div class="posture-item"><span class="p-num">04</span><div><b>手</b><p>轻握，像握着一只蝴蝶；不握拳、不甩手腕。</p></div></div>
+          <div class="posture-item"><span class="p-num">05</span><div><b>躯干</b><p>从脚踝整体前倾 5–10°；不弯腰、不后坐。</p></div></div>
+          <div class="posture-item"><span class="p-num">06</span><div><b>髋</b><p>髋部打开、微微前送；不塌腰、不扭胯。</p></div></div>
+          <div class="posture-item"><span class="p-num">07</span><div><b>膝</b><p>前腿膝向前，不内扣；后腿折叠，脚跟找臀部。</p></div></div>
+          <div class="posture-item"><span class="p-num">08</span><div><b>脚</b><p>落在身体正下方，轻、快、安静；不跨大步、不砸地。</p></div></div>
+        </div>
+      </div>
+
+      <h3 class="run-sub">5 个口令：场上只喊一句</h3>
+      <div class="cue-grid">
+        <article class="card cue">
+          <div class="cue-n">CUE 01</div>
+          <h4>提线</h4>
+          <p class="cue-say">“头顶像被一根线提着。”</p>
+          <p class="cue-err">错：低头、含胸、看脚。</p>
+        </article>
+        <article class="card cue">
+          <div class="cue-n">CUE 02</div>
+          <h4>前倾</h4>
+          <p class="cue-say">“从脚踝整体前倾 5–10°。”</p>
+          <p class="cue-err">错：弯腰、屁股后坐。</p>
+        </article>
+        <article class="card cue">
+          <div class="cue-n">CUE 03</div>
+          <h4>摆臂</h4>
+          <p class="cue-say">“前后摆，肘约 90°，手不交叉。”</p>
+          <p class="cue-err">错：左右横摆、耸肩。</p>
+        </article>
+        <article class="card cue">
+          <div class="cue-n">CUE 04</div>
+          <h4>落点</h4>
+          <p class="cue-say">“落在身体正下方，轻、快、安静。”</p>
+          <p class="cue-err">错：跨大步、脚跟砸地。</p>
+        </article>
+        <article class="card cue">
+          <div class="cue-n">CUE 05</div>
+          <h4>放松</h4>
+          <p class="cue-say">“肩、脸、手都松，呼吸自然。”</p>
+          <p class="cue-err">错：咬牙、握拳、憋气。</p>
+        </article>
+      </div>
+      <div class="road-note">每月拍一次 10 秒侧面跑姿视频，对照 5 个 cue；一次只改一个点。热身只做动态活动，冷身先走 3–5 分钟再拉伸。</div>
+      <div class="road-note">不要刻意跨大步，也不要强行改成前掌着地；落点在身体下方、声音轻，步幅是结果，不是指令。</div>
+
+      <h3 class="run-sub">三种跑法：前倾角度不一样</h3>
+      <div class="mode-grid">
+        <article class="card mode">
+          <div class="mode-tag">0–10 米</div>
+          <h4>起跑 / 加速</h4>
+          <p>前倾多一点，小步快频，手臂用力前后摆；随着速度起来逐渐站直。</p>
+        </article>
+        <article class="card mode">
+          <div class="mode-tag">10–30 米</div>
+          <h4>途中跑</h4>
+          <p>前倾 5–10°，落点在身体下方，节奏稳定；一次只盯一个 cue。</p>
+        </article>
+        <article class="card mode">
+          <div class="mode-tag">有氧 / 恢复</div>
+          <h4>放松跑</h4>
+          <p>身体正直，步幅小，肩颈放松；能说话，不追配速。</p>
+        </article>
+      </div>
+
+      <h3 class="run-sub">常见错误 → 纠正练习</h3>
+      <div class="card" style="padding:10px 16px 6px">
+        <div class="table-wrap">
+          <table class="error-table">
+            <thead><tr><th>常见错误</th><th>典型原因</th><th>纠正练习</th></tr></thead>
+            <tbody>
+              <tr><td>跨大步、脚跟砸地</td><td>想“迈大一点”</td><td>小步跑 2 × 8 米 + 10 米加速 4 次</td></tr>
+              <tr><td>弯腰、屁股后坐</td><td>把前倾做成折腰</td><td>扶墙前倾 2 × 10 秒 + 提线站姿</td></tr>
+              <tr><td>摆臂横摆、耸肩</td><td>肩紧张、肘外开</td><td>原地摆臂 2 × 10 秒 + 手不交叉</td></tr>
+              <tr><td>膝内扣、落地晃</td><td>髋稳定不足</td><td>单脚平衡 20 秒 / 侧 + 臀桥 2 × 10</td></tr>
+              <tr><td>后腿拖、脚跟不折叠</td><td>后链不参与</td><td>后踢腿 2 × 10 米 + A-skip 2 × 10 米</td></tr>
+              <tr><td>仰头或低头看脚</td><td>紧张、找落点</td><td>视线前方 5–10 米 + 每月侧面视频</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <h3 class="run-sub">教法顺序：6 步，不要一次改五个</h3>
+      <div class="steps">
+        <div class="step"><div class="s-num">STEP 01</div><h4>站姿提线</h4><p>10 秒 × 3；头、肩、髋在一条线。</p></div>
+        <div class="step"><div class="s-num">STEP 02</div><h4>原地摆臂</h4><p>2 × 10 秒；前后摆，手不交叉。</p></div>
+        <div class="step"><div class="s-num">STEP 03</div><h4>扶墙前倾</h4><p>2 × 10 秒；从脚踝，不折腰。</p></div>
+        <div class="step"><div class="s-num">STEP 04</div><h4>小步跑</h4><p>2 × 8 米；轻、快、安静。</p></div>
+        <div class="step"><div class="s-num">STEP 05</div><h4>10 米加速</h4><p>4 次；一次只盯一个 cue。</p></div>
+        <div class="step"><div class="s-num">STEP 06</div><h4>侧面视频</h4><p>每月 1 次；只看一个点。</p></div>
+      </div>
+
+      <h3 class="run-sub">跑姿自检：每月一次</h3>
+      <div class="card posture-check">
+        <div class="posture-check-head">
+          <h4>孩子做到了几条？</h4>
+          <button class="btn ghost btn-sm" id="resetPosture" type="button">重置自检</button>
+        </div>
+        <div class="posture-check-grid" id="postureChecks"></div>
+        <div class="posture-score" id="postureScore">勾选后给出下一步重点。</div>
+      </div>
+
+      <h3 class="run-sub">一周三节课：A 技术 / B 速度游戏 / C 有氧</h3>
+      <div class="session-grid">
+        <article class="card session-card">
+          <div class="session-head">
+            <span class="session-letter">A</span>
+            <div><h4>技术课</h4><span class="session-meta">周一放学后 · 25–35 分钟</span></div>
+          </div>
+          <div class="timeline">
+            <div><b>6'</b><span>动态热身：摆臂 / 髋 / 踝 / skip</span></div>
+            <div><b>12'</b><span>技术：3 个 drill × 2 组</span></div>
+            <div><b>6'</b><span>加速：4 × 10 米，走回</span></div>
+            <div><b>5'</b><span>游戏 + 放松</span></div>
+          </div>
+          <div class="session-total">总计 29–35 分钟 · RPE 3–4 / 10</div>
+        </article>
+
+        <article class="card session-card">
+          <div class="session-head">
+            <span class="session-letter">B</span>
+            <div><h4>速度游戏课</h4><span class="session-meta">周六上午 · 30–35 分钟</span></div>
+          </div>
+          <div class="timeline">
+            <div><b>8'</b><span>热身 + 追逐游戏</span></div>
+            <div><b>10'</b><span>起跑：10 米 × 4 + 20 米 × 2（共 80 米）</span></div>
+            <div><b>10'</b><span>接力 / 抓人 / 红绿灯</span></div>
+            <div><b>5'</b><span>走 + 放松</span></div>
+          </div>
+          <div class="session-total">总计 33–38 分钟 · RPE 4–5 / 10</div>
+        </article>
+
+        <article class="card session-card">
+          <div class="session-head">
+            <span class="session-letter">C</span>
+            <div><h4>有氧游戏课</h4><span class="session-meta">周日家庭户外 · 可选 · 25–30 分钟</span></div>
+          </div>
+          <div class="timeline">
+            <div><b>5'</b><span>热身 + 关节活动</span></div>
+            <div><b>10'</b><span>跑走：1 分钟跑 + 1 分钟走 × 5</span></div>
+            <div><b>5'</b><span>轻松玩 / 追逐</span></div>
+            <div><b>5'</b><span>走 + 放松</span></div>
+          </div>
+          <div class="session-total">总计 25–30 分钟 · RPE 3 / 10 · 能说话</div>
+        </article>
+      </div>
+
+      <h3 class="run-sub">12 周进阶：3 周建、1 周减</h3>
+      <div class="card" style="padding:10px 16px 6px">
+        <div class="table-wrap">
+          <table class="run-table">
+            <thead>
+              <tr><th>周次</th><th>重点</th><th>跑步课</th><th>主课内容</th><th>周跑动总量</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>第 1–3 周</td><td>动作建立</td><td>A + B，2 次</td><td>10 米 × 4；20 米 × 2；游戏有氧</td><td>约 60 分钟</td></tr>
+              <tr><td>第 4 周</td><td>减量</td><td>1 次 A + 玩</td><td>技术复习，不冲刺</td><td>约 30 分钟</td></tr>
+              <tr><td>第 5–7 周</td><td>加速</td><td>A + B，2 次</td><td>10 米 × 4–6；20 米 × 2；起跑游戏</td><td>70–80 分钟</td></tr>
+              <tr><td>第 8 周</td><td>减量 / 测试</td><td>1 次 A + 30 米测试</td><td>充分恢复，只测一次</td><td>约 30 分钟</td></tr>
+              <tr><td>第 9–11 周</td><td>组合</td><td>A + B + C，2–3 次</td><td>30 米 × 1–2；5-10-5 × 1–2；6 分钟跑走</td><td>80–90 分钟</td></tr>
+              <tr><td>第 12 周</td><td>测试 / 游戏</td><td>1 次测试 + 自由玩</td><td>4 项测试，不做新强度</td><td>约 40 分钟</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="road-note">“总量”包含热身、走回和游戏，不只是快跑。测试成绩记到 <a href="#tests">季度体测</a>，看季度趋势，不设统一达标线。</div>
+
+      <h3 class="run-sub">8 个跑姿 drill：每个 2 组，组间走回</h3>
+      <div class="run-drill-grid">
+        <article class="card run-drill"><div class="drill-n">D01</div><h4>原地摆臂</h4><p>2 × 10 秒</p><div class="cue-line">肘 90°，前后摆，手不交叉。</div></article>
+        <article class="card run-drill"><div class="drill-n">D02</div><h4>扶墙高抬腿</h4><p>2 × 8 / 侧</p><div class="cue-line">膝盖向前，不是向上；落地轻。</div></article>
+        <article class="card run-drill"><div class="drill-n">D03</div><h4>A-skip</h4><p>2 × 10 米</p><div class="cue-line">一步一 skip，膝到髋高。</div></article>
+        <article class="card run-drill"><div class="drill-n">D04</div><h4>小步跑</h4><p>2 × 8 米</p><div class="cue-line">脚掌快速离地，步幅小。</div></article>
+        <article class="card run-drill"><div class="drill-n">D05</div><h4>后踢腿</h4><p>2 × 10 米</p><div class="cue-line">脚跟找臀部，不弯腰。</div></article>
+        <article class="card run-drill"><div class="drill-n">D06</div><h4>侧滑步</h4><p>2 × 10 米</p><div class="cue-line">重心低，脚不交叉。</div></article>
+        <article class="card run-drill"><div class="drill-n">D07</div><h4>10 米加速</h4><p>4 次</p><div class="cue-line">起跑前倾，逐步加速，不突然猛冲。</div></article>
+        <article class="card run-drill"><div class="drill-n">D08</div><h4>追逐游戏</h4><p>3 × 20 秒</p><div class="cue-line">自然跑，不追配速。</div></article>
+      </div>
+
+      <h3 class="run-sub">跑者力量：每周 2 次，10 分钟</h3>
+      <div class="run-drill-grid">
+        <article class="card run-drill"><div class="drill-n">S01</div><h4>提踵</h4><p>2 × 10</p><div class="cue-line">慢起慢落，脚踝保持稳定。</div></article>
+        <article class="card run-drill"><div class="drill-n">S02</div><h4>臀桥</h4><p>2 × 10</p><div class="cue-line">屁股发力，腰不塌。</div></article>
+        <article class="card run-drill"><div class="drill-n">S03</div><h4>单脚平衡</h4><p>20 秒 / 侧</p><div class="cue-line">眼睛看前，脚趾抓地。</div></article>
+        <article class="card run-drill"><div class="drill-n">S04</div><h4>熊爬</h4><p>2 × 8 米</p><div class="cue-line">肩髋稳定，核心不晃。</div></article>
+      </div>
+      <div class="road-note">周一、周六各做 5–10 分钟，放在技术课或速度课最后；不做到力竭，7 岁只做自重，不加负重。</div>
+
+      <h3 class="run-sub">怎么测：4 个跑步指标</h3>
+      <div class="safety-grid">
+        <div class="card safety-card">
+          <h4>测试流程</h4>
+          <div class="safety-list">
+            <div><span>01</span><span><b>10 米加速：</b>站立式起跑，计时从起动到 10 米；2 次取最好，走回 90 秒。</span></div>
+            <div><span>02</span><span><b>30 米：</b>站立式，2 次取最好；两次之间走 2–3 分钟。</span></div>
+            <div><span>03</span><span><b>5-10-5 折返：</b>5 米右 → 10 米左 → 5 米右；在草地或塑胶跑道做，2 次取最好。</span></div>
+            <div><span>04</span><span><b>6 分钟跑走：</b>允许走，记录总距离；RPE ≤ 6/10，不冲刺。</span></div>
+          </div>
+        </div>
+        <div class="card safety-card mistakes">
+          <h4>家长最容易犯的 5 个错</h4>
+          <div class="safety-list">
+            <div><span>×</span><span>用成人配速带跑，孩子一直追，动作变形。</span></div>
+            <div><span>×</span><span>每天固定 3 公里，重复负荷，生长板风险。</span></div>
+            <div><span>×</span><span>买成人碳板竞速鞋，7 岁不需要，反而伤小腿。</span></div>
+            <div><span>×</span><span>冲刺后不休息，速度质量变差，疲劳积累。</span></div>
+            <div><span>×</span><span>疼痛还坚持，胫骨 / 脚跟 / 膝下痛不是意志力问题。</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="note-strip">
+        <span aria-hidden="true">▸</span>
+        <div><b>鞋与场地：</b>轻、软、前掌能弯，鞋头留一指；不买成人竞速碳板鞋。草地、土路、塑胶跑道优先；速度课不在水泥地。高温高湿天减量，清晨或傍晚跑，少量多次喝水。胫骨、脚跟、膝下压痛或走路痛 → 停跑 3 天，不缓解看运动医学科。</div>
+      </div>
+
+      <div class="note-strip" style="margin-top:12px">
+        <span aria-hidden="true">▸</span>
+        <div><b>如果孩子最喜欢跑步：</b>7–9 岁打底，10–12 岁再分短跑 / 中长跑，13 岁后专项化。现在不要用 800 米 / 1500 米成绩给孩子定型。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 全年 -->
+  <section id="cycle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-no">06 / CYCLE</span>
+        <div>
+          <h2>全年周期</h2>
+          <p class="sec-sub">以 9 月开学为起点，每 4 周一个减量周。不要“天天练”，要“有节奏地练”。当前月份会自动标记。</p>
+        </div>
+      </div>
+
+      <div class="cycle-grid">
+        <article class="cycle-card" data-months="9,10">
+          <div class="cycle-months">9–10 月</div>
+          <h4>适应期</h4>
+          <p>建立习惯、定 2 项运动、做基线体测。</p>
+          <div class="cycle-load">每周 4 次 · 每次不超过 60 分钟</div>
+        </article>
+        <article class="cycle-card" data-months="11,12,1">
+          <div class="cycle-months">11–1 月</div>
+          <h4>技能期</h4>
+          <p>室内技能 + 协调，寒假前做一次评估。</p>
+          <div class="cycle-load">每周 4–5 次 · 技术为主</div>
+        </article>
+        <article class="cycle-card" data-months="2,3">
+          <div class="cycle-months">2–3 月</div>
+          <h4>寒假集训</h4>
+          <p>每天 60–90 分钟，游泳或体操营。</p>
+          <div class="cycle-load">每周 5 次 · 仍休 2 天</div>
+        </article>
+        <article class="cycle-card" data-months="4,5,6">
+          <div class="cycle-months">4–6 月</div>
+          <h4>展示期</h4>
+          <p>1–2 次趣味赛，不排名、不比较。</p>
+          <div class="cycle-load">每周 4 次 · 赛前减量</div>
+        </article>
+        <article class="cycle-card" data-months="7,8">
+          <div class="cycle-months">7–8 月</div>
+          <h4>暑期</h4>
+          <p>户外多项目、夏令营、晒太阳。</p>
+          <div class="cycle-load">每天 1–2 小时 · 每周休 1–2 天</div>
+        </article>
+        <article class="cycle-card">
+          <div class="cycle-months">每 4 周</div>
+          <h4>减量周</h4>
+          <p>训练量降 20–30%，睡眠优先。</p>
+          <div class="cycle-load">主动恢复 · 不追求强度</div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 07 体测 -->
+  <section id="tests">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-no">07 / TESTING</span>
+        <div>
+          <h2>季度体测</h2>
+          <p class="sec-sub">每季度一次，同一时间、同一场地、同一双鞋。看趋势，不看单次；更不看和别人家孩子比。</p>
+        </div>
+      </div>
+
+      <form class="card test-form" id="testForm" novalidate>
+        <div class="form-grid">
+          <div class="field">
+            <label for="testDate">测试日期</label>
+            <input type="date" id="testDate" required>
+          </div>
+          <div class="field">
+            <label for="testTen">10 米加速（秒）</label>
+            <input type="number" id="testTen" min="0" step="0.01" inputmode="decimal" placeholder="如 2.10">
+          </div>
+          <div class="field">
+            <label for="testSprint">30 米（秒）</label>
+            <input type="number" id="testSprint" min="0" step="0.01" inputmode="decimal" placeholder="如 6.20">
+          </div>
+          <div class="field">
+            <label for="testShuttle">5-10-5 折返（秒）</label>
+            <input type="number" id="testShuttle" min="0" step="0.01" inputmode="decimal" placeholder="如 12.50">
+          </div>
+          <div class="field">
+            <label for="testRun6">6 分钟跑走（米）</label>
+            <input type="number" id="testRun6" min="0" step="1" inputmode="numeric" placeholder="如 800">
+          </div>
+          <div class="field">
+            <label for="testJump">立定跳（厘米）</label>
+            <input type="number" id="testJump" min="0" step="1" inputmode="numeric" placeholder="如 120">
+          </div>
+          <div class="field">
+            <label for="testBalance">单脚平衡（秒）</label>
+            <input type="number" id="testBalance" min="0" step="0.1" inputmode="decimal" placeholder="如 30">
+          </div>
+          <div class="field">
+            <label for="testCatch">抛接（次 / 30 秒）</label>
+            <input type="number" id="testCatch" min="0" step="1" inputmode="numeric" placeholder="如 18">
+          </div>
+          <div class="field">
+            <label for="testSwim">游泳（米）</label>
+            <input type="number" id="testSwim" min="0" step="1" inputmode="numeric" placeholder="如 25">
+          </div>
+        </div>
+        <div class="form-actions">
+          <button class="btn gold btn-sm" type="submit">保存体测</button>
+          <span class="hint">至少填写一项成绩 · 示例数字仅为格式，不是达标线</span>
+        </div>
+      </form>
+
+      <div class="card" style="padding:12px 18px 8px">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>日期</th><th>10 米</th><th>30 米</th><th>5-10-5</th><th>6 分钟</th><th>立定跳</th><th>单脚平衡</th><th>抛接</th><th>游泳</th><th></th></tr>
+            </thead>
+            <tbody id="testTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="road-note">橙色数字代表相对上一次的进步；10 米、30 米、5-10-5 用时越短越好，6 分钟跑走、立定跳等越高越好。退步不批评，先查睡眠和训练量。</div>
+    </div>
+  </section>
+
+  <!-- 08 路线图 -->
+  <section id="roadmap">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-no">08 / ROADMAP</span>
+        <div>
+          <h2>10 年路线图</h2>
+          <p class="sec-sub">把“奥运”拆成可执行的门槛。现在只负责第一格，别用第五格的标准要求 7 岁孩子。</p>
+        </div>
+      </div>
+
+      <div class="road">
+        <article class="road-card">
+          <div class="road-age">7–9 岁</div>
+          <h4>基础期</h4>
+          <div class="road-row"><span>任务</span><b>3–4 项 / 动作库</b></div>
+          <div class="road-row"><span>周训练</span><b>5–7 h</b></div>
+          <div class="road-row"><span>门槛</span><b>游泳 / 滚翻 / 接球 / 跑姿</b></div>
+        </article>
+        <article class="road-card">
+          <div class="road-age">10–12 岁</div>
+          <h4>技能期</h4>
+          <div class="road-row"><span>任务</span><b>收敛 2 项 / 1 主项</b></div>
+          <div class="road-row"><span>周训练</span><b>8–10 h</b></div>
+          <div class="road-row"><span>门槛</span><b>区市比赛 / 自重力量</b></div>
+        </article>
+        <article class="road-card">
+          <div class="road-age">13–15 岁</div>
+          <h4>专项期</h4>
+          <div class="road-row"><span>任务</span><b>1 项 / 技术定型</b></div>
+          <div class="road-row"><span>周训练</span><b>12–16 h</b></div>
+          <div class="road-row"><span>门槛</span><b>省少年赛 / 突增期管理</b></div>
+        </article>
+        <article class="road-card">
+          <div class="road-age">16–18 岁</div>
+          <h4>精英期</h4>
+          <div class="road-row"><span>任务</span><b>高强度 / 战术 / 参赛</b></div>
+          <div class="road-row"><span>周训练</span><b>18–25 h</b></div>
+          <div class="road-row"><span>门槛</span><b>省队 / 国家队梯队</b></div>
+        </article>
+        <article class="road-card">
+          <div class="road-age">19–23 岁</div>
+          <h4>巅峰期</h4>
+          <div class="road-row"><span>任务</span><b>奥运周期</b></div>
+          <div class="road-row"><span>周训练</span><b>28–35 h</b></div>
+          <div class="road-row"><span>门槛</span><b>全国赛 / 世锦赛 / 奥运</b></div>
+        </article>
+      </div>
+      <p class="road-note"><b class="gold">13 岁后的现实：</b>只靠“放学 + 周末”不够，需要体校、俱乐部或弹性学制。但文化课不要丢——它是运动员的退路，也是心理安全网。</p>
+    </div>
+  </section>
+
+  <!-- 09 选项目 -->
+  <section id="sports">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-no">09 / SPORT FIT</span>
+        <div>
+          <h2>选项目</h2>
+          <p class="sec-sub">7 岁别按身高定终身，按这三条选：孩子真心喜欢、教练会教基本功、离家近能坚持。身体条件只做参考。</p>
+        </div>
+      </div>
+
+      <div class="criteria">
+        <div class="card criterion">
+          <span class="idx">1</span>
+          <div><b>孩子真心喜欢</b><p>愿意主动去，下课是笑的，而不是完成任务。</p></div>
+        </div>
+        <div class="card criterion">
+          <span class="idx">2</span>
+          <div><b>教练会教基本功</b><p>会控制训练量，不靠早期成绩证明自己。</p></div>
+        </div>
+        <div class="card criterion">
+          <span class="idx">3</span>
+          <div><b>离家近能坚持</b><p>每周接送成本低，才能跑完 10 年。</p></div>
+        </div>
+      </div>
+
+      <div class="sport-grid">
+        <article class="card sport-card">
+          <h4>身高臂长</h4>
+          <div class="sport-tags"><span>排球</span><span>篮球</span><span>游泳</span><span>击剑</span></div>
+          <p>先看父母身高和臂展，但 7 岁不做最终判断，青春期突增还没到。</p>
+        </article>
+        <article class="card sport-card">
+          <h4>爆发力好</h4>
+          <div class="sport-tags"><span>短跑</span><span>体操</span><span>摔跤</span><span>举重（后期）</span></div>
+          <p>立定跳、30 米在同龄靠前，但先练技术，不急着上强度。</p>
+        </article>
+        <article class="card sport-card">
+          <h4>协调柔韧</h4>
+          <div class="sport-tags"><span>体操</span><span>跳水</span><span>武术</span><span>花滑</span></div>
+          <p>滚翻、平衡、模仿动作学得快，这类项目可以稍早接触。</p>
+        </article>
+        <article class="card sport-card">
+          <h4>手眼反应</h4>
+          <div class="sport-tags"><span>乒乓</span><span>羽毛球</span><span>网球</span><span>击剑</span></div>
+          <p>抛接、颠球、反应抓握好，球类项目通常能练到很晚。</p>
+        </article>
+        <article class="card sport-card">
+          <h4>耐力底子</h4>
+          <div class="sport-tags"><span>中长跑</span><span>自行车</span><span>游泳</span><span>赛艇</span></div>
+          <p>长时间玩不累、恢复快。但 7 岁只做游戏化有氧，不跑长距离。</p>
+        </article>
+        <article class="card sport-card" style="border-color:var(--line)">
+          <h4>先选“组合”，不选“唯一”</h4>
+          <div class="sport-tags"><span>1 项水中</span><span>1 项球类</span><span>1 项身体控制</span></div>
+          <p>三类各一项，任何一项被淘汰，孩子都还有退路和迁移能力。</p>
+        </article>
+      </div>
+
+      <div class="path">
+        <h4>中国通道：两条路都保留，别 7 岁押注</h4>
+        <div class="path-line">
+          <em>学校特色项目</em><i>→</i><em>区 / 市体校</em><i>→</i><em>省队</em><i>→</i><em>国家队</em>
+        </div>
+        <div class="path-line" style="margin-top:8px">
+          <em>俱乐部</em><i>→</i><em>全国青少年赛事</em><i>→</i><em>国家集训队</em>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10 风险 -->
+  <section id="risks">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-no">10 / RISK</span>
+        <div>
+          <h2>风险清单</h2>
+          <p class="sec-sub">这五件事，比“练得不够”更容易毁掉一个 7 岁运动员。每周检查一次下面的红旗。</p>
+        </div>
+      </div>
+
+      <div class="risk-grid">
+        <div class="card flag-card">
+          <h3>本周红旗自查</h3>
+          <div id="flagList"></div>
+          <div class="risk-alert" id="riskAlert" role="alert">
+            <b>出现红旗</b>
+            先减量 50%，连续 3 天不缓解 → 运动医学科。不要用“忍一忍”处理生长板疼痛。
+          </div>
+        </div>
+
+        <div class="risk-list">
+          <div class="card risk-item"><span class="num">01</span><div><h4>过早专项化</h4><p>12 岁前退出，是最常见的失败路径。</p></div></div>
+          <div class="card risk-item"><span class="num">02</span><div><h4>生长板损伤</h4><p>膝下、跟腱、腰反复痛，可能停训半年。</p></div></div>
+          <div class="card risk-item"><span class="num">03</span><div><h4>睡眠不足</h4><p>生长激素和免疫双降，训练效果打折。</p></div></div>
+          <div class="card risk-item"><span class="num">04</span><div><h4>家长焦虑</h4><p>把奥运梦想变成孩子的债务，训练变成任务。</p></div></div>
+          <div class="card risk-item"><span class="num">05</span><div><h4>能量不足</h4><p>吃不够、体重下降、反复受伤，生长受限。</p></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <div>
+        <div class="foot-brand">CHAMPION <span>OS</span> · 7–9 岁基础期</div>
+        <p class="foot-note">数据只保存在本机浏览器，不上传。换电脑或清理浏览器数据前，请先导出。</p>
+      </div>
+      <div class="foot-actions">
+        <button class="btn ghost btn-sm" id="exportData" type="button">导出数据</button>
+        <button class="btn ghost btn-sm" id="clearData" type="button">清空全部数据</button>
+        <button class="btn ghost btn-sm" id="footPrint" type="button">打印手册</button>
+      </div>
+    </div>
+    <p class="disclaimer">本系统是训练设计，不替代医疗建议。出现疼痛、晕厥、胸闷、持续疲劳等情况，请立即停止训练并就医。7 岁孩子的第一原则是安全、快乐、长期。奥运冠军是结果，不是 7 岁的任务。</p>
+  </div>
+</footer>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ========== storage ========== */
+  var PREFIX = 'oly.';
+  var storage = {
+    get: function (key, fallback) {
+      try {
+        var raw = localStorage.getItem(PREFIX + key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (e) { return fallback; }
+    },
+    set: function (key, val) {
+      try { localStorage.setItem(PREFIX + key, JSON.stringify(val)); return true; }
+      catch (e) { return false; }
+    },
+    remove: function (key) {
+      try { localStorage.removeItem(PREFIX + key); } catch (e) {}
+    },
+    keys: function () {
+      try {
+        return Object.keys(localStorage).filter(function (k) { return k.indexOf(PREFIX) === 0; });
+      } catch (e) { return []; }
+    }
+  };
+
+  var $ = function (sel, root) { return (root || document).querySelector(sel); };
+  var $$ = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
+  var pad = function (n) { return String(n).padStart(2, '0'); };
+  var isoDate = function (d) {
+    d = d || new Date();
+    return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+  };
+
+  var toastTimer;
+  function toast(msg) {
+    var el = $('#toast');
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.classList.remove('show'); }, 2200);
+  }
+
+  /* ========== week ========== */
+  var weekPlan = [
+    { id: 'mon', day: '周一', time: '30–40 分钟', title: '跑步技术 + 平衡', tag: '跑步专项 A / 神经协调', weekend: false,
+      items: ['动态热身 6 分钟：摆臂 / 髋 / 踝', '跑姿 drill 3 个 × 2 组', '10 米加速 4 次，走回恢复', '单脚站 + 放松 5 分钟'] },
+    { id: 'tue', day: '周二', time: '45–60 分钟', title: '主项 A · 技能课', tag: '游泳 / 球类 / 体操 选一', weekend: false,
+      items: ['俱乐部或家长带练，技术为主', '不拼强度，不做计时排名', '结束前自由玩 10 分钟'] },
+    { id: 'wed', day: '周三', time: '20–30 分钟 或休息', title: '恢复日', tag: '作业优先', weekend: false,
+      items: ['平板支撑 10 秒 × 3', '坐位体前屈 3 × 20 秒', '累了就完全休息'] },
+    { id: 'thu', day: '周四', time: '45–60 分钟', title: '主项 B · 第二运动', tag: '与 A 不同类', weekend: false,
+      items: ['A 游泳，B 就选球类或体操', '重点玩，不考试', '换项能降低单一动作过劳'] },
+    { id: 'fri', day: '周五', time: '30 分钟 或休息', title: '家庭游戏', tag: '乐趣 / 亲子', weekend: false,
+      items: ['自行车、轮滑、攀爬、跳绳', '不安排结构化训练', '为周末留点体力'] },
+    { id: 'sat', day: '周六', time: '90–120 分钟', title: '跑步速度游戏 + 自由玩', tag: '跑步专项 B / 体能', weekend: true,
+      items: ['热身 8 分钟 + 追逐游戏', '10–20 米加速 4–6 次', '接力 / 抓人 10 分钟', '自由玩 30–60 分钟'] },
+    { id: 'sun', day: '周日', time: '60–90 分钟', title: '家庭户外 + 轻松跑走', tag: '有氧底子 / 恢复', weekend: true,
+      items: ['徒步、骑行或 6–10 分钟跑走', '能说话的速度，不追配速', '下午完全休息', '晚上 9 点前上床'] }
+  ];
+
+  function getWeekKey(d) {
+    var t = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
+    var day = t.getUTCDay() || 7;
+    t.setUTCDate(t.getUTCDate() + 4 - day);
+    var yearStart = new Date(Date.UTC(t.getUTCFullYear(), 0, 1));
+    var week = Math.ceil((((t - yearStart) / 86400000) + 1) / 7);
+    return t.getUTCFullYear() + '-W' + pad(week);
+  }
+
+  var currentWeekKey = getWeekKey(new Date());
+
+  function renderWeek() {
+    var done = storage.get('week.' + currentWeekKey, {});
+    var grid = $('#weekGrid');
+    if (!grid) return;
+    grid.innerHTML = weekPlan.map(function (d) {
+      var checked = !!done[d.id];
+      return '' +
+        '<article class="day-card' + (d.weekend ? ' weekend' : '') + (checked ? ' done' : '') + '" data-card="' + d.id + '">' +
+          '<div class="day-top"><span class="day-name">' + d.day + '</span><span class="day-time">' + d.time + '</span></div>' +
+          '<h3>' + d.title + '</h3>' +
+          '<p class="day-tag">' + d.tag + '</p>' +
+          '<ul>' + d.items.map(function (i) { return '<li>' + i + '</li>'; }).join('') + '</ul>' +
+          '<label class="check">' +
+            '<input type="checkbox" data-day="' + d.id + '"' + (checked ? ' checked' : '') + '>' +
+            '<span class="box" aria-hidden="true"></span><span>完成</span>' +
+          '</label>' +
+        '</article>';
+    }).join('');
+    updateWeekProgress();
+  }
+
+  function updateWeekProgress() {
+    var done = storage.get('week.' + currentWeekKey, {});
+    var n = weekPlan.filter(function (d) { return done[d.id]; }).length;
+    var count = $('#weekCount');
+    var bar = $('#weekBar');
+    if (count) count.textContent = n + ' / 7';
+    if (bar) bar.style.width = (n / 7 * 100) + '%';
+  }
+
+  var weekGrid = $('#weekGrid');
+  if (weekGrid) {
+    weekGrid.addEventListener('change', function (e) {
+      var input = e.target;
+      if (!input.matches || !input.matches('input[type="checkbox"][data-day]')) return;
+      var done = storage.get('week.' + currentWeekKey, {});
+      done[input.getAttribute('data-day')] = input.checked;
+      storage.set('week.' + currentWeekKey, done);
+      var card = input.closest('.day-card');
+      if (card) card.classList.toggle('done', input.checked);
+      updateWeekProgress();
+      toast(input.checked ? '已记录完成' : '已取消完成');
+    });
+  }
+
+  var resetWeek = $('#resetWeek');
+  if (resetWeek) {
+    resetWeek.addEventListener('click', function () {
+      storage.remove('week.' + currentWeekKey);
+      renderWeek();
+      toast('本周记录已重置');
+    });
+  }
+
+  // 跨周自动刷新（长时间开着页面时）
+  setInterval(function () {
+    var k = getWeekKey(new Date());
+    if (k !== currentWeekKey) {
+      currentWeekKey = k;
+      renderWeek();
+    }
+  }, 60000);
+
+  /* ========== daily check-in ========== */
+  var PAIN_LABEL = { none: '无', after: '训练后', walk: '走路痛' };
+
+  function evaluate(entry) {
+    var level = 'green';
+    var reasons = [];
+    if (entry.pain === 'walk') { level = 'red'; reasons.push('走路也痛'); }
+    else if (entry.pain === 'after') { if (level !== 'red') level = 'yellow'; reasons.push('训练后疼痛'); }
+
+    if (entry.sleep < 8) { level = 'red'; reasons.push('睡眠不足 8 小时'); }
+    else if (entry.sleep < 9 && level !== 'red') { level = 'yellow'; reasons.push('睡眠不足 9 小时'); }
+
+    if (entry.fatigue >= 5) { level = 'red'; reasons.push('极度疲劳'); }
+    else if (entry.fatigue >= 4 && level !== 'red') { level = 'yellow'; reasons.push('疲劳偏高'); }
+
+    if (entry.willing <= 2 && level !== 'red') { level = 'yellow'; reasons.push('训练意愿低'); }
+    return { level: level, reasons: reasons };
+  }
+
+  var STATUS_COPY = {
+    green: {
+      title: '绿灯 · 可以训练',
+      advice: '状态良好，按计划训练。仍然以游戏和技能为主，不额外加量。'
+    },
+    yellow: {
+      title: '黄灯 · 今日减量',
+      advice: '训练量减 50%，去掉冲刺和跳跃，改成游戏、拉伸和技能复习。先补睡眠。'
+    },
+    red: {
+      title: '红灯 · 停训恢复',
+      advice: '今天不训练。优先睡眠、补水和就医评估；连续 3 天红灯请找运动医学科。'
+    }
+  };
+
+  function renderStatus(entry) {
+    var el = $('#todayStatus');
+    if (!el) return;
+    var res = evaluate(entry);
+    var copy = STATUS_COPY[res.level];
+    el.className = 'status-card ' + res.level;
+    el.innerHTML = '' +
+      '<div class="status-top"><span class="status-dot"></span><strong>' + copy.title + '</strong></div>' +
+      '<p>' + copy.advice + '</p>' +
+      (res.reasons.length
+        ? '<div class="status-tags">' + res.reasons.map(function (r) { return '<span>' + r + '</span>'; }).join('') + '</div>'
+        : '');
+  }
+
+  function renderDailyHistory() {
+    var all = storage.get('daily', {});
+    var rows = Object.keys(all).map(function (k) { return all[k]; })
+      .filter(function (v) { return v && v.date; })
+      .sort(function (a, b) { return b.date.localeCompare(a.date); })
+      .slice(0, 7);
+
+    var body = $('#dailyHistory');
+    if (!body) return;
+    if (!rows.length) {
+      body.innerHTML = '<tr><td colspan="6" class="empty">还没有打卡记录</td></tr>';
+      return;
+    }
+    body.innerHTML = rows.map(function (r) {
+      var res = evaluate(r);
+      return '<tr>' +
+        '<td>' + r.date.slice(5) + '</td>' +
+        '<td>' + (r.sleep != null ? r.sleep + ' h' : '—') + '</td>' +
+        '<td>' + (r.fatigue != null ? r.fatigue + '/5' : '—') + '</td>' +
+        '<td>' + (PAIN_LABEL[r.pain] || '—') + '</td>' +
+        '<td>' + (r.willing != null ? r.willing + '/5' : '—') + '</td>' +
+        '<td><span class="dot ' + res.level + '"></span>' + (res.level === 'green' ? '绿' : res.level === 'yellow' ? '黄' : '红') + '</td>' +
+      '</tr>';
+    }).join('');
+  }
+
+  function fillDailyForm(entry) {
+    if (!entry) {
+      $('#ckSleep').value = 10;
+      $('#ckFatigue').value = 2;
+      $('#ckPain').value = 'none';
+      $('#ckWilling').value = 4;
+      $('#ckNote').value = '';
+      $('#fatigueVal').textContent = '2';
+      $('#willingVal').textContent = '4';
+      var st = $('#todayStatus');
+      st.className = 'status-card';
+      st.innerHTML = '<div class="status-top"><span class="status-dot"></span><strong>等待打卡</strong></div><p>保存后生成今日红黄绿灯和训练建议。</p>';
+      return;
+    }
+    $('#ckSleep').value = entry.sleep;
+    $('#ckFatigue').value = entry.fatigue;
+    $('#ckPain').value = entry.pain;
+    $('#ckWilling').value = entry.willing;
+    $('#ckNote').value = entry.note || '';
+    $('#fatigueVal').textContent = entry.fatigue;
+    $('#willingVal').textContent = entry.willing;
+    renderStatus(entry);
+  }
+
+  function loadDailyForDate() {
+    var date = $('#ckDate').value;
+    var all = storage.get('daily', {});
+    fillDailyForm(all[date]);
+  }
+
+  var dailyForm = $('#dailyForm');
+  if (dailyForm) {
+    var today = isoDate();
+    $('#ckDate').value = today;
+    var savedToday = storage.get('daily', {})[today];
+    fillDailyForm(savedToday);
+
+    $('#ckFatigue').addEventListener('input', function (e) { $('#fatigueVal').textContent = e.target.value; });
+    $('#ckWilling').addEventListener('input', function (e) { $('#willingVal').textContent = e.target.value; });
+    $('#ckDate').addEventListener('change', loadDailyForDate);
+
+    dailyForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var date = $('#ckDate').value || today;
+      var sleep = parseFloat($('#ckSleep').value);
+      if (isNaN(sleep) || sleep < 0 || sleep > 16) {
+        toast('睡眠请填 0–16 小时');
+        return;
+      }
+      var entry = {
+        date: date,
+        sleep: sleep,
+        fatigue: parseInt($('#ckFatigue').value, 10),
+        pain: $('#ckPain').value,
+        willing: parseInt($('#ckWilling').value, 10),
+        note: $('#ckNote').value.trim().slice(0, 200),
+        savedAt: new Date().toISOString()
+      };
+      var all = storage.get('daily', {});
+      all[date] = entry;
+      if (!storage.set('daily', all)) {
+        toast('浏览器不允许保存，请检查隐私设置');
+        return;
+      }
+      renderStatus(entry);
+      renderDailyHistory();
+      toast('今日打卡已保存');
+    });
+
+    renderDailyHistory();
+  }
+
+  /* ========== FMS library ========== */
+  var fmsItems = [
+    { cat: '移动', name: '跳格子', std: '连续 10 格不踩线' },
+    { cat: '移动', name: '单脚连续跳', std: '左右各 8 次' },
+    { cat: '移动', name: '侧滑步', std: '10 米往返 2 次' },
+    { cat: '移动', name: '熊爬', std: '10 米不塌腰' },
+    { cat: '移动', name: '跨步跳', std: '连续 6 次稳定落地' },
+
+    { cat: '物体控制', name: '双手抛接软球', std: '连续 10 次不落地' },
+    { cat: '物体控制', name: '单手拍球', std: '连续 20 次' },
+    { cat: '物体控制', name: '踢球射门', std: '5 米命中 3 / 5' },
+    { cat: '物体控制', name: '球拍颠球', std: '连续 10 次' },
+    { cat: '物体控制', name: '投准', std: '3 米投入 3 / 5' },
+
+    { cat: '身体控制', name: '单脚平衡', std: '左右各 30 秒' },
+    { cat: '身体控制', name: '平衡木走', std: '3 米往返不掉' },
+    { cat: '身体控制', name: '前滚翻', std: '独立完成 3 次' },
+    { cat: '身体控制', name: '悬垂', std: '20 秒' },
+    { cat: '身体控制', name: '坐位体前屈', std: '指尖过脚尖' },
+
+    { cat: '水中', name: '水中呼气', std: '连续 10 次' },
+    { cat: '水中', name: '扶板打腿', std: '15 米' },
+    { cat: '水中', name: '滑行', std: '5 米' },
+    { cat: '水中', name: '仰浮', std: '30 秒' },
+
+    { cat: '游戏', name: '抓人', std: '连续跑 3 分钟' },
+    { cat: '游戏', name: '接力赛', std: '完成 4 × 20 米' },
+    { cat: '游戏', name: '红绿灯', std: '听信号急停 5 次' },
+    { cat: '游戏', name: '1v1 抢球', std: '坚持 2 分钟' },
+    { cat: '游戏', name: '跳绳', std: '连续 30 次' }
+  ];
+
+  var fmsFilter = '全部';
+
+  function renderFms() {
+    var learned = storage.get('fms', {});
+    var grid = $('#fmsGrid');
+    if (!grid) return;
+    var items = fmsItems.filter(function (i) { return fmsFilter === '全部' || i.cat === fmsFilter; });
+
+    grid.innerHTML = items.map(function (item) {
+      var on = !!learned[item.name];
+      return '<article class="fms-card' + (on ? ' learned' : '') + '">' +
+        '<div class="fms-cat">' + item.cat + '</div>' +
+        '<h4>' + item.name + '</h4>' +
+        '<p class="fms-std">' + item.std + '</p>' +
+        '<label class="check"><input type="checkbox" data-fms="' + item.name + '"' + (on ? ' checked' : '') + '>' +
+        '<span class="box" aria-hidden="true"></span><span>已掌握</span></label>' +
+      '</article>';
+    }).join('');
+
+    var total = fmsItems.filter(function (i) { return learned[i.name]; }).length;
+    var count = $('#fmsCount');
+    var bar = $('#fmsBar');
+    if (count) count.textContent = total + ' / ' + fmsItems.length;
+    if (bar) bar.style.width = (total / fmsItems.length * 100) + '%';
+  }
+
+  var fmsGrid = $('#fmsGrid');
+  if (fmsGrid) {
+    fmsGrid.addEventListener('change', function (e) {
+      var input = e.target;
+      if (!input.matches || !input.matches('input[data-fms]')) return;
+      var learned = storage.get('fms', {});
+      var name = input.getAttribute('data-fms');
+      if (input.checked) learned[name] = true;
+      else delete learned[name];
+      storage.set('fms', learned);
+      var card = input.closest('.fms-card');
+      if (card) card.classList.toggle('learned', input.checked);
+      var total = fmsItems.filter(function (i) { return learned[i.name]; }).length;
+      var count = $('#fmsCount');
+      var bar = $('#fmsBar');
+      if (count) count.textContent = total + ' / ' + fmsItems.length;
+      if (bar) bar.style.width = (total / fmsItems.length * 100) + '%';
+      toast(input.checked ? '已掌握：' + name : '已取消：' + name);
+    });
+  }
+
+  var filters = $('#fmsFilters');
+  if (filters) {
+    filters.addEventListener('click', function (e) {
+      var btn = e.target.closest ? e.target.closest('.chip') : null;
+      if (!btn) return;
+      $$('.chip', filters).forEach(function (b) { b.classList.remove('active'); });
+      btn.classList.add('active');
+      fmsFilter = btn.getAttribute('data-filter');
+      renderFms();
+    });
+  }
+
+  /* ========== posture self-check ========== */
+  var postureItems = [
+    '头正直，视线在前方',
+    '肩放松，不耸肩',
+    '肘约 90°，前后摆',
+    '躯干从脚踝前倾，不弯腰',
+    '落点在身体下方，声音轻',
+    '后腿折叠，脚跟找臀部'
+  ];
+
+  function updatePostureScore() {
+    var checked = storage.get('runPosture', {});
+    var n = postureItems.filter(function (i) { return checked[i]; }).length;
+    var el = $('#postureScore');
+    if (!el) return;
+    var cls = '';
+    var text = '';
+    if (n >= 6) {
+      cls = 'good';
+      text = '框架完整。保持，每次课只盯一个细节。';
+    } else if (n >= 4) {
+      cls = 'warn';
+      text = '不错。选 1 个没打勾的点，练 2 周。';
+    } else if (n >= 2) {
+      cls = 'bad';
+      text = '回到 3 个基础：提线、摆臂、扶墙前倾。';
+    } else {
+      cls = 'bad';
+      text = '先不追速度，把站姿和摆臂做顺。';
+    }
+    el.className = 'posture-score ' + cls;
+    el.innerHTML = '<b>' + n + ' / 6</b> · ' + text;
+  }
+
+  function renderPosture() {
+    var grid = $('#postureChecks');
+    if (!grid) return;
+    var checked = storage.get('runPosture', {});
+    grid.innerHTML = postureItems.map(function (item) {
+      var on = !!checked[item];
+      return '<label class="check">' +
+        '<input type="checkbox" data-posture="' + item + '"' + (on ? ' checked' : '') + '>' +
+        '<span class="box" aria-hidden="true"></span><span>' + item + '</span>' +
+      '</label>';
+    }).join('');
+    updatePostureScore();
+  }
+
+  var postureChecks = $('#postureChecks');
+  if (postureChecks) {
+    postureChecks.addEventListener('change', function (e) {
+      var input = e.target;
+      if (!input.matches || !input.matches('input[data-posture]')) return;
+      var checked = storage.get('runPosture', {});
+      var item = input.getAttribute('data-posture');
+      if (input.checked) checked[item] = true;
+      else delete checked[item];
+      storage.set('runPosture', checked);
+      updatePostureScore();
+    });
+  }
+
+  var resetPosture = $('#resetPosture');
+  if (resetPosture) {
+    resetPosture.addEventListener('click', function () {
+      storage.remove('runPosture');
+      renderPosture();
+      toast('跑姿自检已重置');
+    });
+  }
+
+  /* ========== cycle highlight ========== */
+  var month = new Date().getMonth() + 1;
+  $$('.cycle-card').forEach(function (card) {
+    var months = (card.getAttribute('data-months') || '').split(',').map(Number);
+    card.classList.toggle('now', months.indexOf(month) !== -1);
+  });
+
+  /* ========== tests ========== */
+  function num(id) {
+    var v = $(id).value.trim();
+    if (v === '') return null;
+    var n = parseFloat(v);
+    return isNaN(n) ? null : n;
+  }
+
+  function fmtNum(n) {
+    if (n == null) return '—';
+    return Number.isInteger(n) ? String(n) : String(Math.round(n * 100) / 100);
+  }
+
+  function deltaHtml(cur, prev, lowerBetter) {
+    if (cur == null || prev == null) return '';
+    var d = cur - prev;
+    if (Math.abs(d) < 0.0001) return '';
+    var good = lowerBetter ? d < 0 : d > 0;
+    var sign = d > 0 ? '+' : '';
+    var text = sign + (Math.round(d * 100) / 100);
+    return '<span class="delta ' + (good ? 'up' : 'down') + '">' + text + '</span>';
+  }
+
+  function renderTests() {
+    var all = storage.get('tests', []);
+    var body = $('#testTableBody');
+    if (!body) return;
+    if (!all.length) {
+      body.innerHTML = '<tr><td colspan="10" class="empty">还没有体测记录。第一次体测就是基线，不用和别人比。</td></tr>';
+      return;
+    }
+    var rows = all.map(function (r, i) {
+      var prev = i > 0 ? all[i - 1] : null;
+      return {
+        r: r,
+        ten: deltaHtml(r.ten, prev ? prev.ten : null, true),
+        sprint: deltaHtml(r.sprint, prev ? prev.sprint : null, true),
+        shuttle: deltaHtml(r.shuttle, prev ? prev.shuttle : null, true),
+        run6: deltaHtml(r.run6, prev ? prev.run6 : null, false),
+        jump: deltaHtml(r.jump, prev ? prev.jump : null, false),
+        balance: deltaHtml(r.balance, prev ? prev.balance : null, false),
+        catchN: deltaHtml(r.catch, prev ? prev.catch : null, false),
+        swim: deltaHtml(r.swim, prev ? prev.swim : null, false)
+      };
+    }).reverse();
+
+    body.innerHTML = rows.map(function (row) {
+      var r = row.r;
+      return '<tr>' +
+        '<td>' + r.date + '</td>' +
+        '<td>' + fmtNum(r.ten) + row.ten + '</td>' +
+        '<td>' + fmtNum(r.sprint) + row.sprint + '</td>' +
+        '<td>' + fmtNum(r.shuttle) + row.shuttle + '</td>' +
+        '<td>' + fmtNum(r.run6) + row.run6 + '</td>' +
+        '<td>' + fmtNum(r.jump) + row.jump + '</td>' +
+        '<td>' + fmtNum(r.balance) + row.balance + '</td>' +
+        '<td>' + fmtNum(r.catch) + row.catchN + '</td>' +
+        '<td>' + fmtNum(r.swim) + row.swim + '</td>' +
+        '<td><button class="icon-btn" type="button" data-del="' + r.date + '" aria-label="删除 ' + r.date + ' 的记录">×</button></td>' +
+      '</tr>';
+    }).join('');
+  }
+
+  var testForm = $('#testForm');
+  if (testForm) {
+    $('#testDate').value = isoDate();
+    testForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var date = $('#testDate').value;
+      if (!date) { toast('请选择测试日期'); return; }
+      var rec = {
+        date: date,
+        ten: num('#testTen'),
+        sprint: num('#testSprint'),
+        shuttle: num('#testShuttle'),
+        run6: num('#testRun6'),
+        jump: num('#testJump'),
+        balance: num('#testBalance'),
+        catch: num('#testCatch'),
+        swim: num('#testSwim')
+      };
+      var vals = [rec.ten, rec.sprint, rec.shuttle, rec.run6, rec.jump, rec.balance, rec.catch, rec.swim];
+      if (vals.every(function (v) { return v === null; })) {
+        toast('至少填写一项成绩');
+        return;
+      }
+      var all = storage.get('tests', []).filter(function (r) { return r.date !== date; });
+      all.push(rec);
+      all.sort(function (a, b) { return a.date.localeCompare(b.date); });
+      storage.set('tests', all);
+      renderTests();
+      testForm.reset();
+      $('#testDate').value = isoDate();
+      toast('体测记录已保存');
+    });
+
+    var testBody = $('#testTableBody');
+    if (testBody) {
+      testBody.addEventListener('click', function (e) {
+        var btn = e.target.closest ? e.target.closest('button[data-del]') : null;
+        if (!btn) return;
+        var date = btn.getAttribute('data-del');
+        if (!confirm('删除 ' + date + ' 的体测记录？')) return;
+        var all = storage.get('tests', []).filter(function (r) { return r.date !== date; });
+        storage.set('tests', all);
+        renderTests();
+        toast('已删除');
+      });
+    }
+  }
+
+  /* ========== risk flags ========== */
+  var flagItems = [
+    '膝下、跟腱或腰部压痛',
+    '小腿 / 胫骨前侧压痛',
+    '跑步后疼痛超过 24 小时',
+    '走路时疼痛',
+    '连续 3 天晨脉偏高',
+    '睡眠少于 8 小时',
+    '连续一周抗拒训练',
+    '体重下降或食欲变差'
+  ];
+
+  function renderFlags() {
+    var checked = storage.get('flags', {});
+    var list = $('#flagList');
+    if (!list) return;
+    list.innerHTML = flagItems.map(function (f, i) {
+      var on = !!checked[f];
+      return '<div class="flag"><label>' +
+        '<input type="checkbox" data-flag="' + f + '"' + (on ? ' checked' : '') + '>' +
+        '<span class="box" aria-hidden="true"></span><span>' + f + '</span>' +
+      '</label></div>';
+    }).join('');
+    updateRiskAlert();
+  }
+
+  function updateRiskAlert() {
+    var checked = storage.get('flags', {});
+    var n = flagItems.filter(function (f) { return checked[f]; }).length;
+    var alert = $('#riskAlert');
+    if (!alert) return;
+    alert.classList.toggle('show', n > 0);
+  }
+
+  var flagList = $('#flagList');
+  if (flagList) {
+    flagList.addEventListener('change', function (e) {
+      var input = e.target;
+      if (!input.matches || !input.matches('input[data-flag]')) return;
+      var checked = storage.get('flags', {});
+      var f = input.getAttribute('data-flag');
+      if (input.checked) checked[f] = true;
+      else delete checked[f];
+      storage.set('flags', checked);
+      updateRiskAlert();
+    });
+  }
+
+  /* ========== export / clear / print ========== */
+  var exportBtn = $('#exportData');
+  if (exportBtn) {
+    exportBtn.addEventListener('click', function () {
+      var data = {
+        exportedAt: new Date().toISOString(),
+        week: storage.get('week.' + currentWeekKey, {}),
+        daily: storage.get('daily', {}),
+        tests: storage.get('tests', []),
+        fms: storage.get('fms', {}),
+        posture: storage.get('runPosture', {}),
+        flags: storage.get('flags', {})
+      };
+      var blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = '奥运冠军培养系统-数据.json';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(function () { URL.revokeObjectURL(a.href); }, 1500);
+      toast('数据已导出');
+    });
+  }
+
+  var clearBtn = $('#clearData');
+  if (clearBtn) {
+    clearBtn.addEventListener('click', function () {
+      if (!confirm('确定清空本机所有打卡、体测、动作库和红旗记录吗？此操作不可恢复。')) return;
+      storage.keys().forEach(function (k) {
+        try { localStorage.removeItem(k); } catch (e) {}
+      });
+      location.reload();
+    });
+  }
+
+  ['#printBtn', '#heroPrint', '#footPrint'].forEach(function (sel) {
+    var btn = $(sel);
+    if (btn) btn.addEventListener('click', function () { window.print(); });
+  });
+
+  /* ========== nav active + progress ========== */
+  var navLinks = $$('.nav-links a');
+  var sections = $$('main section[id]');
+  if ('IntersectionObserver' in window && sections.length) {
+    var navObs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        navLinks.forEach(function (a) {
+          a.classList.toggle('active', a.getAttribute('href') === '#' + entry.target.id);
+        });
+      });
+    }, { rootMargin: '-42% 0px -52% 0px', threshold: 0 });
+    sections.forEach(function (s) { navObs.observe(s); });
+  }
+
+  var progress = $('#scrollProgress');
+  if (progress) {
+    var onScroll = function () {
+      var h = document.documentElement;
+      var max = h.scrollHeight - h.clientHeight;
+      var p = max > 0 ? (h.scrollTop || document.body.scrollTop) / max : 0;
+      progress.style.width = Math.min(100, Math.max(0, p * 100)) + '%';
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  }
+
+  /* ========== init ========== */
+  renderWeek();
+  renderFms();
+  renderPosture();
+  renderTests();
+  renderFlags();
+})();
+</script>
+</body>
+</html>
